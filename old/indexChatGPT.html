@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DecoEvents - Decoración de Fiestas</title>
+  <meta name="description" content="Decoración de fiestas elegante y personalizada en Santa Perpètua de Mogoda. Contacta con DecoEvents por Instagram o WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#fefbf7;
+      --bg-soft:#faf0f3;
+      --bg-soft-2:#f7e8ed;
+      --white:#ffffff;
+      --text:#2d2d2d;
+      --muted:#7f7f88;
+      --muted-light:#b6aab0;
+      --primary:#c07a8a;
+      --primary-dark:#a85b70;
+      --accent:#e91e63;
+      --accent-soft:#ffdbe7;
+      --dark:#171521;
+      --dark-2:#231b2e;
+      --success:#4a7a5c;
+      --shadow-sm:0 6px 20px rgba(192,122,138,0.10);
+      --shadow-md:0 12px 36px rgba(192,122,138,0.14);
+      --shadow-lg:0 20px 60px rgba(192,122,138,0.18);
+      --radius:18px;
+      --radius-lg:24px;
+      --container:1180px;
+      --transition:all .35s ease;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+      font-family:'Poppins',sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      overflow-x:hidden;
+      line-height:1.6;
+    }
+
+    img{max-width:100%;display:block;}
+    a{text-decoration:none;color:inherit;}
+    button,input,textarea{font:inherit;}
+
+    ::-webkit-scrollbar{width:6px;}
+    ::-webkit-scrollbar-track{background:#f1e4e8;}
+    ::-webkit-scrollbar-thumb{background:#c995a5;border-radius:10px;}
+
+    .container{
+      width:min(100% - 32px, var(--container));
+      margin-inline:auto;
+    }
+
+    .section{
+      padding:72px 0;
+    }
+
+    .section-title{
+      font-family:'Playfair Display',serif;
+      font-size:clamp(30px, 7vw, 48px);
+      line-height:1.1;
+      text-align:center;
+      margin-bottom:12px;
+      color:var(--text);
+    }
+
+    .section-subtitle{
+      text-align:center;
+      color:var(--muted-light);
+      font-size:15px;
+      max-width:680px;
+      margin:0 auto 40px;
+      line-height:1.8;
+    }
+
+    .highlight{
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:48px;
+      padding:14px 22px;
+      border:none;
+      border-radius:999px;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      color:#fff;
+      font-size:14px;
+      font-weight:600;
+      letter-spacing:.3px;
+      box-shadow:0 10px 30px rgba(192,122,138,.28);
+      transition:var(--transition);
+      cursor:pointer;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 14px 36px rgba(192,122,138,.34);
+    }
+
+    .btn-outline{
+      background:transparent;
+      color:var(--primary);
+      border:1.5px solid var(--primary);
+      box-shadow:none;
+    }
+
+    .btn-outline:hover{
+      background:var(--primary);
+      color:#fff;
+    }
+
+    .btn-dark{
+      background:rgba(255,255,255,.10);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:none;
+    }
+
+    .btn-dark:hover{
+      background:rgba(255,255,255,.18);
+      transform:translateY(-2px);
+    }
+
+    .ico{
+      width:22px;
+      height:22px;
+      stroke:currentColor;
+      stroke-width:1.8;
+      fill:none;
+      flex-shrink:0;
+    }
+
+    .ico-lg{
+      width:48px;
+      height:48px;
+      stroke:var(--primary);
+      stroke-width:1.6;
+      fill:none;
+      transition:var(--transition);
+    }
+
+    .fade-in{
+      opacity:0;
+      transform:translateY(24px);
+      transition:all .7s ease;
+    }
+
+    .fade-in.visible{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* HEADER */
+    header{
+      position:fixed;
+      inset:0 0 auto 0;
+      z-index:1000;
+      transition:var(--transition);
+      padding:12px 0;
+    }
+
+    header.scrolled{
+      background:rgba(255,255,255,.92);
+      backdrop-filter:blur(14px);
+      box-shadow:0 8px 30px rgba(0,0,0,.06);
+    }
+
+    .header-inner{
+      width:min(100% - 24px, var(--container));
+      margin-inline:auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+
+    .logo{
+      font-family:'Playfair Display',serif;
+      font-size:clamp(22px, 5vw, 30px);
+      font-weight:700;
+      line-height:1;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .logo span{
+      display:block;
+      margin-top:4px;
+      font-family:'Poppins',sans-serif;
+      font-size:10px;
+      letter-spacing:1.6px;
+      text-transform:uppercase;
+      -webkit-text-fill-color:#b8afb5;
+    }
+
+    nav{
+      position:absolute;
+      top:calc(100% + 8px);
+      left:12px;
+      right:12px;
+      background:rgba(255,255,255,.98);
+      backdrop-filter:blur(14px);
+      border-radius:20px;
+      padding:12px;
+      display:none;
+      flex-direction:column;
+      gap:6px;
+      box-shadow:0 20px 40px rgba(0,0,0,.08);
+    }
+
+    nav.open{display:flex;}
+
+    nav a{
+      padding:12px 14px;
+      border-radius:12px;
+      color:#666;
+      font-size:13px;
+      font-weight:600;
+      text-transform:uppercase;
+      letter-spacing:.8px;
+      transition:var(--transition);
+    }
+
+    nav a:hover{
+      color:var(--primary);
+      background:rgba(192,122,138,.08);
+    }
+
+    .header-actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .header-social{
+      display:none;
+      align-items:center;
+      gap:8px;
+    }
+
+    .header-social a{
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:rgba(255,255,255,.78);
+      color:var(--primary);
+      box-shadow:var(--shadow-sm);
+      transition:var(--transition);
+    }
+
+    .header-social a:hover{
+      background:var(--primary);
+      color:#fff;
+      transform:translateY(-2px);
+    }
+
+    .menu-toggle{
+      width:44px;
+      height:44px;
+      border:none;
+      border-radius:14px;
+      background:rgba(255,255,255,.86);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      gap:5px;
+      cursor:pointer;
+      box-shadow:var(--shadow-sm);
+    }
+
+    .menu-toggle span{
+      width:20px;
+      height:2px;
+      background:var(--primary);
+      border-radius:10px;
+      transition:var(--transition);
+    }
+
+    .menu-toggle.active span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .menu-toggle.active span:nth-child(2){opacity:0;}
+    .menu-toggle.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+    /* HERO */
+    .hero{
+      position:relative;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      background:
+        radial-gradient(circle at top right, rgba(233,30,99,.08), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(192,122,138,.10), transparent 30%),
+        linear-gradient(135deg,#faf0f3 0%, #fefbf7 38%, #f7edf0 100%);
+      overflow:hidden;
+      padding:108px 0 44px;
+    }
+
+    .hero::before,
+    .hero::after{
+      content:'';
+      position:absolute;
+      border-radius:50%;
+      filter:blur(8px);
+      animation:float 12s ease-in-out infinite;
+      pointer-events:none;
+    }
+
+    .hero::before{
+      width:280px;
+      height:280px;
+      top:-70px;
+      right:-70px;
+      background:radial-gradient(circle, rgba(192,122,138,.15), transparent 70%);
+    }
+
+    .hero::after{
+      width:240px;
+      height:240px;
+      bottom:-70px;
+      left:-70px;
+      background:radial-gradient(circle, rgba(233,30,99,.10), transparent 70%);
+      animation-direction:reverse;
+    }
+
+    @keyframes float{
+      0%,100%{transform:translate(0,0);}
+      50%{transform:translate(16px,-18px);}
+    }
+
+    .hero-grid{
+      display:grid;
+      gap:28px;
+      align-items:center;
+    }
+
+    .hero-copy{
+      text-align:center;
+      position:relative;
+      z-index:1;
+    }
+
+    .eyebrow{
+      display:inline-block;
+      margin-bottom:16px;
+      color:var(--primary);
+      font-size:12px;
+      font-weight:600;
+      letter-spacing:3px;
+      text-transform:uppercase;
+    }
+
+    .hero h1{
+      font-family:'Playfair Display',serif;
+      font-size:clamp(44px, 14vw, 92px);
+      line-height:1;
+      margin-bottom:18px;
+      background:linear-gradient(135deg,var(--primary),var(--accent),var(--primary));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero p{
+      max-width:640px;
+      margin:0 auto 24px;
+      color:#8b878d;
+      font-size:16px;
+      line-height:1.9;
+    }
+
+    .hero-btns{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:stretch;
+      margin-bottom:24px;
+    }
+
+    .hero-btns .btn{
+      width:100%;
+    }
+
+    .hero-social-proof{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:12px;
+      margin-bottom:24px;
+    }
+
+    .mini-pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.85);
+      color:#7e7380;
+      font-size:13px;
+      box-shadow:var(--shadow-sm);
+    }
+
+    .hero-badges{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:12px;
+      max-width:520px;
+      margin:0 auto;
+    }
+
+    .badge{
+      background:rgba(255,255,255,.75);
+      backdrop-filter:blur(8px);
+      border-radius:18px;
+      padding:16px 10px;
+      box-shadow:var(--shadow-sm);
+    }
+
+    .badge .num{
+      font-size:clamp(22px, 6vw, 30px);
+      font-weight:700;
+      color:var(--primary);
+      line-height:1;
+      margin-bottom:6px;
+    }
+
+    .badge .label{
+      font-size:11px;
+      letter-spacing:1.2px;
+      text-transform:uppercase;
+      color:#b2a8ae;
+    }
+
+    .hero-card{
+      background:rgba(255,255,255,.74);
+      backdrop-filter:blur(12px);
+      border-radius:28px;
+      padding:18px;
+      box-shadow:var(--shadow-lg);
+      max-width:520px;
+      margin:0 auto;
+      position:relative;
+      z-index:1;
+    }
+
+    .hero-card img{
+      width:100%;
+      height:380px;
+      object-fit:cover;
+      border-radius:22px;
+    }
+
+    .hero-card-badge{
+      position:absolute;
+      left:18px;
+      right:18px;
+      bottom:18px;
+      background:rgba(255,255,255,.92);
+      border-radius:20px;
+      padding:14px 16px;
+      box-shadow:var(--shadow-sm);
+    }
+
+    .hero-card-badge strong{
+      display:block;
+      font-size:15px;
+      color:var(--text);
+      margin-bottom:4px;
+    }
+
+    .hero-card-badge span{
+      display:block;
+      font-size:13px;
+      color:#8c8289;
+    }
+
+    /* SOCIAL STRIP */
+    .social-strip{
+      margin-top:-18px;
+      position:relative;
+      z-index:2;
+    }
+
+    .social-strip-inner{
+      background:#fff;
+      border-radius:24px;
+      padding:18px;
+      box-shadow:var(--shadow-md);
+      display:grid;
+      gap:14px;
+    }
+
+    .social-strip-copy h3{
+      font-size:22px;
+      margin-bottom:6px;
+      font-family:'Playfair Display',serif;
+    }
+
+    .social-strip-copy p{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.8;
+    }
+
+    .social-strip-actions{
+      display:grid;
+      gap:12px;
+    }
+
+    .social-card{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      background:linear-gradient(135deg,#fff,#fff7fa);
+      border:1px solid #f3e4ea;
+      border-radius:18px;
+      padding:14px;
+      transition:var(--transition);
+    }
+
+    .social-card:hover{
+      transform:translateY(-2px);
+      box-shadow:var(--shadow-sm);
+    }
+
+    .social-icon{
+      width:52px;
+      height:52px;
+      border-radius:16px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      flex-shrink:0;
+    }
+
+    .instagram-icon{
+      background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
+    }
+
+    .whatsapp-icon{
+      background:linear-gradient(135deg,#25D366,#128C7E);
+    }
+
+    .social-text strong{
+      display:block;
+      font-size:15px;
+      color:var(--text);
+    }
+
+    .social-text span{
+      display:block;
+      color:var(--muted);
+      font-size:13px;
+      margin-top:2px;
+    }
+
+    /* ABOUT */
+    .about{
+      background:#fff;
+    }
+
+    .about-grid{
+      display:grid;
+      gap:30px;
+      align-items:center;
+    }
+
+    .about-image{
+      position:relative;
+      max-width:500px;
+      margin:0 auto;
+    }
+
+    .about-image img{
+      width:100%;
+      aspect-ratio:4 / 5;
+      object-fit:cover;
+      border-radius:26px;
+      box-shadow:var(--shadow-md);
+    }
+
+    .experience-badge{
+      position:absolute;
+      left:16px;
+      bottom:16px;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      color:#fff;
+      border-radius:18px;
+      padding:16px 18px;
+      box-shadow:var(--shadow-md);
+      min-width:130px;
+    }
+
+    .experience-badge .num{
+      display:block;
+      font-size:30px;
+      font-weight:700;
+      line-height:1;
+      margin-bottom:4px;
+    }
+
+    .experience-badge .txt{
+      display:block;
+      font-size:11px;
+      letter-spacing:1.3px;
+      text-transform:uppercase;
+      opacity:.92;
+    }
+
+    .about-text h2{
+      font-family:'Playfair Display',serif;
+      font-size:clamp(30px, 7vw, 42px);
+      margin-bottom:16px;
+      line-height:1.15;
+    }
+
+    .about-text p{
+      color:#87828a;
+      line-height:1.95;
+      font-size:15px;
+      margin-bottom:14px;
+    }
+
+    .about-points{
+      display:grid;
+      gap:12px;
+      margin-top:22px;
+    }
+
+    .about-point{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      background:linear-gradient(135deg,#fff,#fff7fa);
+      border:1px solid #f4e7eb;
+      border-radius:16px;
+      padding:14px;
+    }
+
+    .about-point svg{
+      width:22px;
+      height:22px;
+      stroke:var(--primary);
+      stroke-width:1.8;
+      fill:none;
+      flex-shrink:0;
+      margin-top:2px;
+    }
+
+    .signature{
+      margin-top:20px;
+      font-family:'Playfair Display',serif;
+      font-size:28px;
+      color:var(--primary);
+    }
+
+    /* SERVICES */
+    .services{
+      background:linear-gradient(135deg,#fefbf7,#faf0f3);
+    }
+
+    .services-grid{
+      display:grid;
+      gap:18px;
+      grid-template-columns:1fr;
+    }
+
+    .service-card{
+      background:#fff;
+      border-radius:22px;
+      padding:26px 22px;
+      text-align:center;
+      box-shadow:var(--shadow-sm);
+      position:relative;
+      overflow:hidden;
+      transition:var(--transition);
+    }
+
+    .service-card::before{
+      content:'';
+      position:absolute;
+      inset:0 0 auto 0;
+      height:4px;
+      background:linear-gradient(90deg,var(--primary),var(--accent));
+      transform:scaleX(0);
+      transform-origin:left;
+      transition:var(--transition);
+    }
+
+    .service-card:hover{
+      transform:translateY(-5px);
+      box-shadow:var(--shadow-md);
+    }
+
+    .service-card:hover::before{
+      transform:scaleX(1);
+    }
+
+    .service-card:hover .ico-lg{
+      stroke:var(--accent);
+    }
+
+    .service-card h3{
+      font-size:18px;
+      font-weight:600;
+      margin:14px 0 10px;
+    }
+
+    .service-card p{
+      color:#9c97a0;
+      font-size:14px;
+      line-height:1.8;
+    }
+
+    /* GALLERY */
+    .gallery{
+      background:#fff;
+    }
+
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:10px;
+    }
+
+    .gallery-item{
+      position:relative;
+      overflow:hidden;
+      border-radius:18px;
+      aspect-ratio:1 / 1.1;
+      cursor:pointer;
+      box-shadow:var(--shadow-sm);
+      background:#f4e8ec;
+    }
+
+    .gallery-item img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:transform .45s ease;
+    }
+
+    .gallery-item:hover img{
+      transform:scale(1.06);
+    }
+
+    .gallery-item.tall{
+      grid-row:span 2;
+      aspect-ratio:auto;
+      min-height:100%;
+    }
+
+    .gallery-overlay{
+      position:absolute;
+      inset:auto 0 0 0;
+      padding:18px 14px 14px;
+      background:linear-gradient(to top, rgba(23,21,33,.66), transparent);
+      color:#fff;
+    }
+
+    .gallery-overlay span{
+      display:block;
+      font-size:12px;
+      letter-spacing:1.1px;
+      text-transform:uppercase;
+      opacity:.92;
+      margin-bottom:4px;
+    }
+
+    .gallery-overlay strong{
+      font-size:15px;
+      font-weight:600;
+    }
+
+    /* MODAL */
+    .modal{
+      display:none;
+      position:fixed;
+      inset:0;
+      z-index:2000;
+      background:rgba(0,0,0,.72);
+      backdrop-filter:blur(10px);
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+    }
+
+    .modal.active{
+      display:flex;
+    }
+
+    .modal-content{
+      width:min(100%, 520px);
+      background:#fff;
+      border-radius:26px;
+      overflow:hidden;
+      box-shadow:0 20px 70px rgba(0,0,0,.24);
+      animation:modalIn .3s ease;
+    }
+
+    .modal-content img{
+      width:100%;
+      height:320px;
+      object-fit:cover;
+    }
+
+    .modal-body{
+      padding:22px;
+    }
+
+    .modal-body h3{
+      font-size:24px;
+      margin-bottom:8px;
+      font-family:'Playfair Display',serif;
+    }
+
+    .modal-body p{
+      color:#8d868d;
+      line-height:1.8;
+      font-size:14px;
+      margin-bottom:16px;
+    }
+
+    .modal-actions{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    @keyframes modalIn{
+      from{transform:scale(.92) translateY(20px);opacity:0;}
+      to{transform:scale(1) translateY(0);opacity:1;}
+    }
+
+    /* PACKAGES */
+    .packages{
+      background:linear-gradient(135deg,#faf0f3,#fefbf7);
+    }
+
+    .packages-grid{
+      display:grid;
+      gap:18px;
+      grid-template-columns:1fr;
+    }
+
+    .package-card{
+      background:#fff;
+      border-radius:24px;
+      padding:28px 22px;
+      text-align:center;
+      box-shadow:var(--shadow-sm);
+      position:relative;
+      transition:var(--transition);
+    }
+
+    .package-card:hover{
+      transform:translateY(-5px);
+      box-shadow:var(--shadow-md);
+    }
+
+    .package-card.featured{
+      border:1.5px solid var(--primary);
+      box-shadow:var(--shadow-md);
+    }
+
+    .featured-badge{
+      position:absolute;
+      top:-12px;
+      left:50%;
+      transform:translateX(-50%);
+      padding:6px 18px;
+      border-radius:999px;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      color:#fff;
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    .pkg-icon{
+      width:70px;
+      height:70px;
+      margin:0 auto 12px;
+      border-radius:20px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg,#fff2f6,#fde6ee);
+      color:var(--primary);
+    }
+
+    .pkg-icon svg{
+      width:34px;
+      height:34px;
+      stroke:currentColor;
+      stroke-width:1.7;
+      fill:none;
+    }
+
+    .package-card h3{
+      font-size:22px;
+      font-weight:600;
+      margin-bottom:6px;
+    }
+
+    .package-card .price{
+      font-size:40px;
+      font-weight:700;
+      color:var(--primary);
+      margin:10px 0 16px;
+      line-height:1;
+    }
+
+    .package-card .price span{
+      font-size:14px;
+      color:#c6bcc2;
+      font-weight:400;
+    }
+
+    .package-card ul{
+      list-style:none;
+      text-align:left;
+      margin:18px 0 24px;
+      display:grid;
+      gap:10px;
+    }
+
+    .package-card li{
+      color:#8a858d;
+      font-size:14px;
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      line-height:1.7;
+    }
+
+    .package-card li::before{
+      content:'';
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      margin-top:8px;
+      flex-shrink:0;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials{
+      background:#fff;
+    }
+
+    .testimonials-grid{
+      display:grid;
+      gap:18px;
+      grid-template-columns:1fr;
+    }
+
+    .testimonial-card{
+      background:linear-gradient(135deg,#fefbf7,#faf0f3);
+      border-radius:22px;
+      padding:24px 20px;
+      transition:var(--transition);
+      box-shadow:var(--shadow-sm);
+    }
+
+    .testimonial-card:hover{
+      transform:translateY(-4px);
+      box-shadow:var(--shadow-md);
+    }
+
+    .stars{
+      color:#d4af37;
+      letter-spacing:2px;
+      font-size:16px;
+      margin-bottom:14px;
+    }
+
+    .testimonial-card p{
+      color:#8c878e;
+      line-height:1.9;
+      font-size:14px;
+      font-style:italic;
+      margin-bottom:18px;
+    }
+
+    .author{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .avatar{
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-family:'Playfair Display',serif;
+      font-size:18px;
+      flex-shrink:0;
+    }
+
+    .author .name{
+      font-weight:600;
+      font-size:15px;
+      color:var(--text);
+    }
+
+    .author .role{
+      font-size:12px;
+      color:#b0a5ac;
+      margin-top:2px;
+    }
+
+    /* CONTACT */
+    .contact{
+      background:linear-gradient(135deg,var(--dark),var(--dark-2));
+      color:#fff;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .contact::before{
+      content:'';
+      position:absolute;
+      width:360px;
+      height:360px;
+      right:-120px;
+      top:-120px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(233,30,99,.16), transparent 68%);
+      pointer-events:none;
+    }
+
+    .contact .section-title{color:#fff;}
+    .contact .section-subtitle{color:rgba(255,255,255,.58);}
+
+    .contact-grid{
+      display:grid;
+      gap:20px;
+      grid-template-columns:1fr;
+      position:relative;
+      z-index:1;
+    }
+
+    .contact-card{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:24px;
+      padding:24px 20px;
+      backdrop-filter:blur(10px);
+    }
+
+    .contact-card h3{
+      font-size:24px;
+      font-weight:600;
+      margin-bottom:10px;
+      font-family:'Playfair Display',serif;
+    }
+
+    .contact-card p{
+      color:rgba(255,255,255,.66);
+      line-height:1.9;
+      font-size:14px;
+      margin-bottom:16px;
+    }
+
+    .contact-list{
+      display:grid;
+      gap:12px;
+      margin-bottom:20px;
+    }
+
+    .contact-item{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      color:rgba(255,255,255,.76);
+      font-size:14px;
+      line-height:1.7;
+    }
+
+    .contact-item .icon-wrap{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:rgba(255,255,255,.07);
+      color:#f5c6d4;
+      flex-shrink:0;
+    }
+
+    .contact-item .icon-wrap svg{
+      width:20px;
+      height:20px;
+      stroke:currentColor;
+      stroke-width:1.7;
+      fill:none;
+    }
+
+    .contact-cta{
+      display:grid;
+      gap:12px;
+    }
+
+    .contact-cta .btn{
+      width:100%;
+    }
+
+    .social-big{
+      display:grid;
+      gap:14px;
+    }
+
+    .social-big a{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:16px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.05);
+      transition:var(--transition);
+    }
+
+    .social-big a:hover{
+      transform:translateY(-2px);
+      background:rgba(255,255,255,.09);
+    }
+
+    .social-big .left{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .social-big .bubble{
+      width:48px;
+      height:48px;
+      border-radius:16px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      flex-shrink:0;
+    }
+
+    .social-big .label{
+      display:block;
+      color:#fff;
+      font-weight:600;
+      font-size:15px;
+    }
+
+    .social-big .sub{
+      display:block;
+      color:rgba(255,255,255,.56);
+      font-size:12px;
+      margin-top:2px;
+    }
+
+    /* FOOTER */
+    footer{
+      background:#111122;
+      color:rgba(255,255,255,.38);
+      text-align:center;
+      padding:24px 16px 90px;
+      font-size:12px;
+      letter-spacing:.4px;
+    }
+
+    footer span{
+      color:var(--primary);
+    }
+
+    /* FLOATING CTA */
+    .floating-social{
+      position:fixed;
+      right:14px;
+      bottom:14px;
+      z-index:1200;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .floating-social a{
+      width:56px;
+      height:56px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      box-shadow:0 14px 34px rgba(0,0,0,.16);
+      transition:var(--transition);
+    }
+
+    .floating-social a:hover{
+      transform:translateY(-3px) scale(1.04);
+    }
+
+    .floating-social svg{
+      width:24px;
+      height:24px;
+      stroke:currentColor;
+      stroke-width:1.7;
+      fill:none;
+    }
+
+    .floating-instagram{
+      background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
+    }
+
+    .floating-whatsapp{
+      background:linear-gradient(135deg,#25D366,#128C7E);
+    }
+
+    /* RESPONSIVE */
+    @media (min-width: 640px){
+      .container{
+        width:min(100% - 40px, var(--container));
+      }
+
+      .hero-btns{
+        flex-direction:row;
+        justify-content:center;
+        align-items:center;
+      }
+
+      .hero-btns .btn{
+        width:auto;
+        min-width:220px;
+      }
+
+      .services-grid,
+      .packages-grid,
+      .testimonials-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .gallery-grid{
+        grid-template-columns:repeat(3,1fr);
+      }
+
+      .social-strip-actions{
+        grid-template-columns:repeat(2,1fr);
+      }
+    }
+
+    @media (min-width: 900px){
+      .section{padding:104px 0;}
+
+      .header-inner{
+        width:min(100% - 48px, var(--container));
+      }
+
+      nav{
+        position:static;
+        display:flex;
+        flex-direction:row;
+        background:transparent;
+        box-shadow:none;
+        padding:0;
+        gap:4px;
+      }
+
+      .menu-toggle{display:none;}
+      .header-social{display:flex;}
+
+      .hero{
+        padding:130px 0 70px;
+      }
+
+      .hero-grid{
+        grid-template-columns:1.05fr .95fr;
+        gap:46px;
+      }
+
+      .hero-copy{
+        text-align:left;
+      }
+
+      .hero p{
+        margin-left:0;
+        margin-right:0;
+      }
+
+      .hero-btns{
+        justify-content:flex-start;
+      }
+
+      .hero-social-proof{
+        justify-content:flex-start;
+      }
+
+      .hero-badges{
+        margin-left:0;
+      }
+
+      .social-strip-inner{
+        grid-template-columns:1fr 1.2fr;
+        align-items:center;
+        padding:24px;
+      }
+
+      .about-grid{
+        grid-template-columns:.95fr 1.05fr;
+        gap:52px;
+      }
+
+      .services-grid{
+        grid-template-columns:repeat(3,1fr);
+      }
+
+      .gallery-grid{
+        grid-template-columns:repeat(4,1fr);
+        gap:14px;
+      }
+
+      .packages-grid{
+        grid-template-columns:repeat(3,1fr);
+      }
+
+      .testimonials-grid{
+        grid-template-columns:repeat(3,1fr);
+      }
+
+      .contact-grid{
+        grid-template-columns:1fr 1fr;
+        gap:24px;
+      }
+
+      footer{
+        padding-bottom:28px;
+      }
+
+      .floating-social{
+        bottom:22px;
+        right:22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="header">
+    <div class="header-inner">
+      <a href="#inicio" class="logo">DecoEvents<span>Decoración de fiestas</span></a>
+
+      <nav id="nav">
+        <a href="#inicio">Inicio</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#paquetes">Paquetes</a>
+        <a href="#testimonios">Testimonios</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-social">
+          <a href="https://www.instagram.com/decoevents.2026?igsh=ajF2YTVwZmN1YTQz" target="_blank" rel="noopener noreferrer" aria-label="Instagram DecoEvents">
+            <svg class="ico" viewBox="0 0 24 24">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+              <circle cx="12" cy="12" r="4.5"></circle>
+              <circle cx="17.5" cy="6.5" r="1"></circle>
+            </svg>
+          </a>
+          <a href="https://wa.me/34635466212" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp DecoEvents">
+            <svg class="ico" viewBox="0 0 24 24">
+              <path d="M20 11.2A8 8 0 0 1 8.2 19l-4.2 1 1.1-4A8 8 0 1 1 20 11.2Z"></path>
+              <path d="M9.5 8.8c.2-.4.4-.4.7-.4h.5c.2 0 .5.1.6.4l.8 1.9c.1.3.1.5-.1.7l-.5.7c-.1.1-.1.3 0 .5.4.7 1.1 1.4 1.9 1.8.2.1.4.1.5 0l.7-.5c.2-.1.4-.2.7-.1l1.8.8c.3.1.4.3.4.6v.5c0 .3 0 .5-.4.7-.4.2-1 .4-1.7.3-1.1-.1-2.4-.7-3.7-1.9-1.1-1-2-2.5-2.2-4-.1-.6 0-1.1.3-1.5Z"></path>
+            </svg>
+          </a>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy fade-in">
+          <span class="eyebrow">Diseño · Elegancia · Detalles</span>
+          <h1>DecoEvents</h1>
+          <p>
+            Decoración de fiestas con estilo delicado, creativo y totalmente personalizado.
+            Creamos celebraciones que emocionan y que lucen tan bonitas en persona como en tus fotos y redes.
+          </p>
+
+          <div class="hero-btns">
+            <a href="https://www.instagram.com/decoevents.2026?igsh=ajF2YTVwZmN1YTQz" target="_blank" rel="noopener noreferrer" class="btn">
+              <svg class="ico" viewBox="0 0 24 24">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                <circle cx="12" cy="12" r="4.5"></circle>
+                <circle cx="17.5" cy="6.5" r="1"></circle>
+              </svg>
+              Ver Instagram
+            </a>
+            <a href="https://wa.me/34635466212" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              <svg class="ico" viewBox="0 0 24 24">
+                <path d="M20 11.2A8 8 0 0 1 8.2 19l-4.2 1 1.1-4A8 8 0 1 1 20 11.2Z"></path>
+                <path d="M9.5 8.8c.2-.4.4-.4.7-.4h.5c.2 0 .5.1.6.4l.8 1.9c.1.3.1.5-.1.7l-.5.7c-.1.1-.1.3 0 .5.4.7 1.1 1.4 1.9 1.8.2.1.4.1.5 0l.7-.5c.2-.1.4-.2.7-.1l1.8.8c.3.1.4.3.4.6v.5c0 .3 0 .5-.4.7-.4.2-1 .4-1.7.3-1.1-.1-2.4-.7-3.7-1.9-1.1-1-2-2.5-2.2-4-.1-.6 0-1.1.3-1.5Z"></path>
+              </svg>
+              Hablar por WhatsApp
+            </a>
+          </div>
+
+          <div class="hero-social-proof">
+            <div class="mini-pill">
+              <svg class="ico" viewBox="0 0 24 24">
+                <path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.9 6.2 20l1.1-6.5L2.6 8.8l6.5-.9L12 2z"></path>
+              </svg>
+              Más de 10 años de experiencia
+            </div>
+            <div class="mini-pill">
+              <svg class="ico" viewBox="0 0 24 24">
+                <path d="M4 7h16"></path>
+                <path d="M7 3v4"></path>
+                <path d="M17 3v4"></path>
+                <rect x="3" y="5" width="18" height="16" rx="3"></rect>
+                <path d="M8 11h8"></path>
+                <path d="M8 15h5"></path>
+              </svg>
+              Ideas a medida para cada celebración
+            </div>
+          </div>
+
+          <div class="hero-badges">
+            <div class="badge">
+              <div class="num">10+</div>
+              <div class="label">Años</div>
+            </div>
+            <div class="badge">
+              <div class="num">100%</div>
+              <div class="label">Personalizado</div>
+            </div>
+            <div class="badge">
+              <div class="num">IG</div>
+              <div class="label">Contenido actual</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card fade-in">
+          <img
+            src="https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=1200&q=80"
+            alt="Decoración elegante para fiesta con globos y mesa dulce"
+            loading="eager"
+          />
+          <div class="hero-card-badge">
+            <strong>Decoraciones que enamoran</strong>
+            <span>Inspiradas en celebraciones reales, pensadas para compartir y recordar.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL STRIP -->
+  <section class="social-strip">
+    <div class="container">
+      <div class="social-strip-inner fade-in">
+        <div class="social-strip-copy">
+          <h3>Síguenos donde todo ocurre</h3>
+          <p>
+            La web es una ventana de presentación, pero el contenido más actualizado, ideas nuevas,
+            montajes recientes e inspiración diaria estarán en Instagram y WhatsApp.
+          </p>
+        </div>
+
+        <div class="social-strip-actions">
+          <a class="social-card" href="https://www.instagram.com/decoevents.2026?igsh=ajF2YTVwZmN1YTQz" target="_blank" rel="noopener noreferrer">
+            <div class="social-icon instagram-icon">
+              <svg class="ico" viewBox="0 0 24 24">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                <circle cx="12" cy="12" r="4.5"></circle>
+                <circle cx="17.5" cy="6.5" r="1"></circle>
+              </svg>
+            </div>
+            <div class="social-text">
+              <strong>Instagram</strong>
+              <span>@decoevents.2026 · inspiración, fotos y trabajos recientes</span>
+            </div>
+          </a>
+
+          <a class="social-card" href="https://wa.me/34635466212" target="_blank" rel="noopener noreferrer">
+            <div class="social-icon whatsapp-icon">
+              <svg class="ico" viewBox="0 0 24 24">
+                <path d="M20 11.2A8 8 0 0 1 8.2 19l-4.2 1 1.1-4A8 8 0 1 1 20 11.2Z"></path>
+                <path d="M9.5 8.8c.2-.4.4-.4.7-.4h.5c.2 0 .5.1.6.4l.8 1.9c.1.3.1.5-.1.7l-.5.7c-.1.1-.1.3 0 .5.4.7 1.1 1.4 1.9 1.8.2.1.4.1.5 0l.7-.5c.2-.1.4-.2.7-.1l1.8.8c.3.1.4.3.4.6v.5c0 .3 0 .5-.4.7-.4.2-1 .4-1.7.3-1.1-.1-2.4-.7-3.7-1.9-1.1-1-2-2.5-2.2-4-.1-.6 0-1.1.3-1.5Z"></path>
+              </svg>
+            </div>
+            <div class="social-text">
+              <strong>WhatsApp</strong>
+              <span>Consulta fechas, ideas y presupuesto de forma rápida</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about" id="sobre-mi">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image fade-in">
+          <img
+            src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80"
+            alt="Decoradora preparando una celebración elegante"
+            loading="lazy"
+          />
+          <div class="experience-badge">
+            <span class="num">10+</span>
+            <span class="txt">Años de experiencia</span>
+          </div>
+        </div>
+
+        <div class="about-text fade-in">
+          <h2>Detrás de <span class="highlight">DecoEvents</span></h2>
+          <p>
+            Soy <strong>Raquel</strong>, madre de Lara y Aitor, y llevo más de 10 años dedicándome al mundo de la decoración y la creación de celebraciones con alma.
+          </p>
+          <p>
+            Mi pasión por la decoración nació cuando organicé la primera fiesta de mi hija y descubrí cómo los pequeños detalles podían convertir un momento especial en un recuerdo verdaderamente mágico.
+          </p>
+          <p>
+            Desde entonces, cada montaje lo preparo con mimo, sensibilidad y mucha atención a la personalidad de cada familia, para que cada fiesta tenga su propia esencia.
+          </p>
+
+          <div class="about-points">
+            <div class="about-point">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 21s-7-4.4-7-11a4 4 0 0 1 7-2.7A4 4 0 0 1 19 10c0 6.6-7 11-7 11Z"></path>
+              </svg>
+              <div>
+                Decoraciones hechas con cariño, pensadas para emocionar y crear recuerdos.
+              </div>
+            </div>
+            <div class="about-point">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 12h18"></path>
+                <path d="M12 3v18"></path>
+                <circle cx="12" cy="12" r="9"></circle>
+              </svg>
+              <div>
+                Estilo elegante en tonos suaves, acabados cuidados y propuestas adaptadas a cada evento.
+              </div>
+            </div>
+            <div class="about-point">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="14" rx="3"></rect>
+                <path d="M7 20h10"></path>
+                <path d="M12 18v2"></path>
+                <path d="M7 8h10"></path>
+                <path d="M7 12h6"></path>
+              </svg>
+              <div>
+                Instagram será el escaparate principal para ver trabajos recientes, ideas y novedades.
+              </div>
+            </div>
+          </div>
+
+          <div class="signature">— Raquel</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section services" id="servicios">
+    <div class="container">
+      <h2 class="section-title">Mis <span class="highlight">Servicios</span></h2>
+      <p class="section-subtitle">
+        Cada decoración se diseña para acompañar el estilo de la celebración y hacer que todo se vea armónico, bonito y memorable.
+      </p>
+
+      <div class="services-grid">
+        <div class="service-card fade-in">
+          <svg class="ico-lg" viewBox="0 0 48 48">
+            <path d="M12 34c0-9 5.5-18 12-18s12 9 12 18"></path>
+            <path d="M24 16V8"></path>
+            <path d="M18 10c0 3.3 2.7 6 6 6s6-2.7 6-6"></path>
+            <path d="M10 34h28"></path>
+          </svg>
+          <h3>Arcos y globos</h3>
+          <p>Composiciones orgánicas y elegantes en tonos personalizados para dar protagonismo al espacio principal.</p>
+        </div>
+
+        <div class="service-card fade-in">
+          <svg class="ico-lg" viewBox="0 0 48 48">
+            <rect x="8" y="16" width="32" height="20" rx="4"></rect>
+            <path d="M16 16v-3a8 8 0 0 1 16 0v3"></path>
+            <path d="M16 26h16"></path>
+          </svg>
+          <h3>Mesas dulces</h3>
+          <p>Montajes visuales con dulces, soportes decorativos y detalles coordinados para una presentación irresistible.</p>
+        </div>
+
+        <div class="service-card fade-in">
+          <svg class="ico-lg" viewBox="0 0 48 48">
+            <path d="M24 10c-5 0-9 4-9 9 0 7 9 17 9 17s9-10 9-17c0-5-4-9-9-9Z"></path>
+            <circle cx="24" cy="19" r="3.5"></circle>
+          </svg>
+          <h3>Centros de mesa</h3>
+          <p>Detalles decorativos que suman estilo y coherencia a toda la celebración, con acabados delicados y cuidados.</p>
+        </div>
+
+        <div class="service-card fade-in">
+          <svg class="ico-lg" viewBox="0 0 48 48">
+            <rect x="6" y="10" width="36" height="28" rx="4"></rect>
+            <circle cx="18" cy="24" r="5"></circle>
+            <path d="M26 21l8-5v16l-8-5z"></path>
+          </svg>
+          <h3>Rincón de fotos</h3>
+          <p>Espacios diseñados para que cada foto se vea especial y tenga ese toque bonito que tanto luce en redes.</p>
+        </div>
+
+        <div class="service-card fade-in">
+          <svg class="ico-lg" viewBox="0 0 48 48">
+            <path d="M14 34c0-5.5 4.5-10 10-10s10 4.5 10 10"></path>
+            <circle cx="24" cy="16" r="7"></circle>
+            <path d="M8 40c0-8.8 7.2-16 16-16s16 7.2 16 16"></path>
+          </svg>
+          <h3>Fiestas infantiles</h3>
+          <p>Temáticas llenas de color, ilusión y diversión para cumpleaños y celebraciones pensadas para los más peques.</p>
+        </div>
+
+        <div class="service-card fade-in">
+          <svg class="ico-lg" viewBox="0 0 48 48">
+            <path d="M24 6l4.5 9.2 10.2 1.5-7.4 7.2 1.7 10.1L24 29.2 15 34l1.7-10.1-7.4-7.2 10.2-1.5L24 6z"></path>
+          </svg>
+          <h3>Celebraciones especiales</h3>
+          <p>Montajes refinados para cumpleaños, comuniones y eventos familiares con una estética cuidada y elegante.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section gallery" id="galeria">
+    <div class="container">
+      <h2 class="section-title">Nuestra <span class="highlight">Galería</span></h2>
+      <p class="section-subtitle">
+        Ejemplos visuales de estilos, ambientes y detalles que inspiran celebraciones delicadas, alegres y llenas de encanto.
+      </p>
+
+      <div class="gallery-grid">
+        <div class="gallery-item fade-in" data-title="Arco orgánico en tonos rosa" data-desc="Una propuesta suave y elegante para cumpleaños y celebraciones familiares." data-img="https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=1200&q=80">
+          <img src="https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=900&q=80" alt="Decoración con globos elegantes" loading="lazy">
+          <div class="gallery-overlay">
+            <span>Decoración floral</span>
+            <strong>Arco orgánico</strong>
+          </div>
+        </div>
+
+        <div class="gallery-item tall fade-in" data-title="Mesa dulce protagonista" data-desc="Una composición pensada para convertirse en el centro visual de la fiesta." data-img="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80">
+          <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80" alt="Mesa dulce decorada para fiesta" loading="lazy">
+          <div class="gallery-overlay">
+            <span>Sweet table</span>
+            <strong>Mesa dulce</strong>
+          </div>
+        </div>
+
+        <div class="gallery-item fade-in" data-title="Detalles de mesa" data-desc="Pequeños elementos que aportan armonía, calidez y personalidad al montaje." data-img="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80">
+          <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80" alt="Mesa decorada con detalles elegantes" loading="lazy">
+          <div class="gallery-overlay">
+            <span>Detalles</span>
+            <strong>Centro de mesa</strong>
+          </div>
+        </div>
+
+        <div class="gallery-item fade-in" data-title="Espacio para fotos" data-desc="Un rincón bonito para inmortalizar momentos especiales con familia y amigos." data-img="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80">
+          <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=900&q=80" alt="Rincón de fotos para evento" loading="lazy">
+          <div class="gallery-overlay">
+            <span>Recuerdos</span>
+            <strong>Photocall</strong>
+          </div>
+        </div>
+
+        <div class="gallery-item fade-in" data-title="Fiesta infantil temática" data-desc="Colores, formas y detalles pensados para sorprender a los más pequeños." data-img="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80">
+          <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=900&q=80" alt="Fiesta infantil decorada" loading="lazy">
+          <div class="gallery-overlay">
+            <span>Infantil</span>
+            <strong>Temática especial</strong>
+          </div>
+        </div>
+
+        <div class="gallery-item fade-in" data-title="Decoración elegante" data-desc="Una ambientación delicada para eventos con un aire sofisticado y actual." data-img="https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=1200&q=80">
+          <img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=900&q=80" alt="Decoración elegante para celebración" loading="lazy">
+          <div class="gallery-overlay">
+            <span>Elegancia</span>
+            <strong>Celebración chic</strong>
+          </div>
+        </div>
+
+        <div class="gallery-item fade-in" data-title="Globos personalizados" data-desc="Complementos decorativos para aportar volumen, color y un acabado más especial." data-img="https://images.unsplash.com/photo-1532635241-17e820acc59f?auto=format&fit=crop&w=1200&q=80">
+          <img src="https://images.unsplash.com/photo-1532635241-17e820acc59f?auto=format&fit=crop&w=900&q=80" alt="Globos decorativos para fiesta" loading="lazy">
+          <div class="gallery-overlay">
+            <span>Color</span>
+            <strong>Globos decorativos</strong>
+          </div>
+        </div>
+
+        <div class="gallery-item fade-in" data-title="Cumpleaños inolvidable" data-desc="Un ambiente cálido y especial para celebrar momentos que se recuerdan siempre." data-img="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80">
+          <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80" alt="Cumpleaños decorado con estilo" loading="lazy">
+          <div class="gallery-overlay">
+            <span>Celebración</span>
+            <strong>Cumpleaños especial</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal" id="galleryModal" aria-hidden="true">
+    <div class="modal-content">
+      <img id="modalImg" src="" alt="Imagen ampliada de la galería">
+      <div class="modal-body">
+        <h3 id="modalTitle">Título</h3>
+        <p id="modalDesc">Descripción</p>
+        <div class="modal-actions">
+          <a href="https://www.instagram.com/decoevents.2026?igsh=ajF2YTVwZmN1YTQz" target="_blank" rel="noopener noreferrer" class="btn">
+            Ver más en Instagram
+          </a>
+          <button class="btn btn-outline" type="button" onclick="closeModal()">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PACKAGES -->
+  <section class="section packages" id="paquetes">
+    <div class="container">
+      <h2 class="section-title">Paquetes <span class="highlight">Especiales</span></h2>
+      <p class="section-subtitle">
+        Puedes tomar estos packs como referencia. Cada celebración se adapta al espacio, temática y estilo que imaginas.
+      </p>
+
+      <div class="packages-grid">
+        <div class="package-card fade-in">
+          <div class="pkg-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 11h16"></path>
+              <path d="M12 4v14"></path>
+              <path d="M7 21h10"></path>
+              <path d="M8 11a4 4 0 0 1 8 0"></path>
+            </svg>
+          </div>
+          <h3>Básico</h3>
+          <div class="price">149€<span> / evento</span></div>
+          <ul>
+            <li>Arco de globos sencillo</li>
+            <li>Centros de mesa x6</li>
+            <li>Mantelería decorativa básica</li>
+            <li>Detalles coordinados de color</li>
+            <li>Asesoría personalizada</li>
+          </ul>
+          <a href="https://wa.me/34635466212" target="_blank" rel="noopener noreferrer" class="btn">Consultar pack</a>
+        </div>
+
+        <div class="package-card featured fade-in">
+          <div class="featured-badge">Más elegido</div>
+          <div class="pkg-icon">
+            <svg viewBox="0 0 24 24">
+              <rect x="4" y="8" width="16" height="10" rx="2"></rect>
+              <path d="M8 8V6a4 4 0 0 1 8 0v2"></path>
+              <path d="M8 13h8"></path>
+            </svg>
+          </div>
+          <h3>Premium</h3>
+          <div class="price">299€<span> / evento</span></div>
+          <ul>
+            <li>Arco orgánico grande</li>
+            <li>Mesa dulce decorada</li>
+            <li>Centros de mesa x10</li>
+            <li>Rincón de fotos con accesorios</li>
+            <li>Globos y detalles temáticos</li>
+            <li>Montaje y desmontaje</li>
+          </ul>
+          <a href="https://wa.me/34635466212" target="_blank" rel="noopener noreferrer" class="btn">Quiero este pack</a>
+        </div>
+
+        <div class="package-card fade-in">
+          <div class="pkg-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 16.8 6.6 19.8l1-6.1-4.4-4.3 6.1-.9L12 3z"></path>
+            </svg>
+          </div>
+          <h3>VIP</h3>
+          <div class="price">499€<span> / evento</span></div>
+          <ul>
+            <li>Decoración completa del espacio</li>
+            <li>Arco premium y composición decorativa</li>
+            <li>Mesa dulce protagonista</li>
+            <li>Photocall especial</li>
+            <li>Detalles personalizados para invitados</li>
+            <li>Coordinación decorativa del evento</li>
+          </ul>
+          <a href="https://www.instagram.com/decoevents.2026?igsh=ajF2YTVwZmN1YTQz" target="_blank" rel="noopener noreferrer" class="btn">Ver inspiración</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section testimonials" id="testimonios">
+    <div class="container">
+      <h2 class="section-title">Lo Que Dicen <span class="highlight">Mis Clientes</span></h2>
+      <p class="section-subtitle">
+        Cada celebración es distinta, pero el objetivo siempre es el mismo: emocionar, sorprender y crear recuerdos bonitos.
+      </p>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-in">
+          <div class="stars">★★★★★</div>
+          <p>
+            “Raquel hizo que el cumpleaños de 8 años de mi hija Ana, con temática de capivaras, quedara precioso. Todo tenía una armonía increíble y los detalles marcaron la diferencia.”
+          </p>
+          <div class="author">
+            <div class="avatar">R</div>
+            <div>
+              <div class="name">Raquel</div>
+              <div class="role">Cumpleaños de Ana · 8 años · temática capivaras</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-in">
+          <div class="stars">★★★★★</div>
+          <p>
+            “La fiesta de Dragon Ball de mi hijo Adrià, de 8 años, fue increíble. Supo captar la idea desde el primer momento y el resultado quedó espectacular.”
+          </p>
+          <div class="author">
+            <div class="avatar">A</div>
+            <div>
+              <div class="name">Familia de Adrià</div>
+              <div class="role">Cumpleaños infantil · 8 años · temática Dragon Ball</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-in">
+          <div class="stars">★★★★★</div>
+          <p>
+            “La fiesta K-pop de mi hija Sara fue inolvidable. Todo estaba cuidado con muchísimo gusto y quedó justo como ella soñaba.”
+          </p>
+          <div class="author">
+            <div class="avatar">E</div>
+            <div>
+              <div class="name">Eli C.</div>
+              <div class="role">Cumpleaños temático · Sara · estilo K-pop</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contacto">
+    <div class="container">
+      <h2 class="section-title">Hagamos Realidad <span class="highlight">Tu Fiesta</span></h2>
+      <p class="section-subtitle">
+        Para consultar disponibilidad, ideas o presupuesto, escríbenos directamente por WhatsApp o descubre más trabajos en Instagram.
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-card fade-in">
+          <h3>Contacto directo</h3>
+          <p>
+            Atención cercana y rápida para ayudarte a definir la decoración ideal de tu celebración.
+          </p>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <div class="icon-wrap">
+                <svg viewBox="0 0 24 24">
+                  <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"></path>
+                </svg>
+              </div>
+              <div>
+                <strong>Teléfono / WhatsApp</strong><br>
+                +34 635 46 62 12
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="icon-wrap">
+                <svg viewBox="0 0 24 24">
+                  <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div>
+                <strong>Ubicación</strong><br>
+                Santa Perpètua de Mogoda
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="icon-wrap">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v5l3 2"></path>
+                </svg>
+              </div>
+              <div>
+                <strong>Atención</strong><br>
+                Escríbenos y te responderemos lo antes posible
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-cta">
+            <a href="https://wa.me/34635466212" target="_blank" rel="noopener noreferrer" class="btn">
+              <svg class="ico" viewBox="0 0 24 24">
+                <path d="M20 11.2A8 8 0 0 1 8.2 19l-4.2 1 1.1-4A8 8 0 1 1 20 11.2Z"></path>
+                <path d="M9.5 8.8c.2-.4.4-.4.7-.4h.5c.2 0 .5.1.6.4l.8 1.9c.1.3.1.5-.1.7l-.5.7c-.1.1-.1.3 0 .5.4.7 1.1 1.4 1.9 1.8.2.1.4.1.5 0l.7-.5c.2-.1.4-.2.7-.1l1.8.8c.3.1.4.3.4.6v.5c0 .3 0 .5-.4.7-.4.2-1 .4-1.7.3-1.1-.1-2.4-.7-3.7-1.9-1.1-1-2-2.5-2.2-4-.1-.6 0-1.1.3-1.5Z"></path>
+              </svg>
+              Escribir por WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-card fade-in">
+          <h3>Redes sociales</h3>
+          <p>
+            Aquí compartimos montajes recientes, ideas nuevas, detalles decorativos y contenido actualizado de DecoEvents.
+          </p>
+
+          <div class="social-big">
+            <a href="https://www.instagram.com/decoevents.2026?igsh=ajF2YTVwZmN1YTQz" target="_blank" rel="noopener noreferrer">
+              <div class="left">
+                <div class="bubble instagram-icon">
+                  <svg class="ico" viewBox="0 0 24 24">
+                    <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                    <circle cx="12" cy="12" r="4.5"></circle>
+                    <circle cx="17.5" cy="6.5" r="1"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <span class="label">Instagram</span>
+                  <span class="sub">@decoevents.2026</span>
+                </div>
+              </div>
+              <svg class="ico" viewBox="0 0 24 24" style="color:rgba(255,255,255,.55);">
+                <path d="M7 17 17 7"></path>
+                <path d="M9 7h8v8"></path>
+              </svg>
+            </a>
+
+            <a href="https://wa.me/34635466212" target="_blank" rel="noopener noreferrer">
+              <div class="left">
+                <div class="bubble whatsapp-icon">
+                  <svg class="ico" viewBox="0 0 24 24">
+                    <path d="M20 11.2A8 8 0 0 1 8.2 19l-4.2 1 1.1-4A8 8 0 1 1 20 11.2Z"></path>
+                    <path d="M9.5 8.8c.2-.4.4-.4.7-.4h.5c.2 0 .5.1.6.4l.8 1.9c.1.3.1.5-.1.7l-.5.7c-.1.1-.1.3 0 .5.4.7 1.1 1.4 1.9 1.8.2.1.4.1.5 0l.7-.5c.2-.1.4-.2.7-.1l1.8.8c.3.1.4.3.4.6v.5c0 .3 0 .5-.4.7-.4.2-1 .4-1.7.3-1.1-.1-2.4-.7-3.7-1.9-1.1-1-2-2.5-2.2-4-.1-.6 0-1.1.3-1.5Z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <span class="label">WhatsApp</span>
+                  <span class="sub">Consulta rápida y cercana</span>
+                </div>
+              </div>
+              <svg class="ico" viewBox="0 0 24 24" style="color:rgba(255,255,255,.55);">
+                <path d="M7 17 17 7"></path>
+                <path d="M9 7h8v8"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2026 <span>DecoEvents</span> — Decoración de fiestas con cariño, elegancia y detalle.
+  </footer>
+
+  <!-- FLOATING CTA -->
+  <div class="floating-social">
+    <a href="https://www.instagram.com/decoevents.2026?igsh=ajF2YTVwZmN1YTQz" target="_blank" rel="noopener noreferrer" class="floating-instagram" aria-label="Abrir Instagram">
+      <svg viewBox="0 0 24 24">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+        <circle cx="12" cy="12" r="4.5"></circle>
+        <circle cx="17.5" cy="6.5" r="1"></circle>
+      </svg>
+    </a>
+    <a href="https://wa.me/34635466212" target="_blank" rel="noopener noreferrer" class="floating-whatsapp" aria-label="Abrir WhatsApp">
+      <svg viewBox="0 0 24 24">
+        <path d="M20 11.2A8 8 0 0 1 8.2 19l-4.2 1 1.1-4A8 8 0 1 1 20 11.2Z"></path>
+        <path d="M9.5 8.8c.2-.4.4-.4.7-.4h.5c.2 0 .5.1.6.4l.8 1.9c.1.3.1.5-.1.7l-.5.7c-.1.1-.1.3 0 .5.4.7 1.1 1.4 1.9 1.8.2.1.4.1.5 0l.7-.5c.2-.1.4-.2.7-.1l1.8.8c.3.1.4.3.4.6v.5c0 .3 0 .5-.4.7-.4.2-1 .4-1.7.3-1.1-.1-2.4-.7-3.7-1.9-1.1-1-2-2.5-2.2-4-.1-.6 0-1.1.3-1.5Z"></path>
+      </svg>
+    </a>
+  </div>
+
+  <script>
+    const header = document.getElementById('header');
+    const nav = document.getElementById('nav');
+    const menuToggle = document.getElementById('menuToggle');
+
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    menuToggle.addEventListener('click', () => {
+      nav.classList.toggle('open');
+      menuToggle.classList.toggle('active');
+    });
+
+    document.querySelectorAll('#nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        menuToggle.classList.remove('active');
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    const modal = document.getElementById('galleryModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', () => {
+        modalImg.src = item.dataset.img;
+        modalTitle.textContent = item.dataset.title;
+        modalDesc.textContent = item.dataset.desc;
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeModal(){
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    modal.addEventListener('click', e => {
+      if(e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', e => {
+      if(e.key === 'Escape') closeModal();
+    });
+
+    window.closeModal = closeModal;
+  </script>
+
+</body>
+</html>

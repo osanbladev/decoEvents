@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DecoEvents - Decoración de Fiestas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #2d2d2d;
+      overflow-x: hidden;
+      background: #fefbf7;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f1e4e8; }
+    ::-webkit-scrollbar-thumb { background: #c995a5; border-radius: 10px; }
+
+    .ico { display: inline-block; width: 48px; height: 48px; stroke: #c07a8a; stroke-width: 1.4; fill: none; transition: stroke 0.3s; }
+    .service-card:hover .ico { stroke: #e91e63; }
+    .ico-sm { width: 20px; height: 20px; stroke: rgba(255,255,255,0.6); stroke-width: 1.6; flex-shrink: 0; }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      padding: 18px 60px;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: all 0.4s ease;
+    }
+    header.scrolled {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+      padding: 12px 60px;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 3vw, 28px); font-weight: 700;
+      background: linear-gradient(135deg, #c07a8a, #e91e63);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .logo span { font-weight: 400; font-size: 12px; display: block; margin-top: -4px; -webkit-text-fill-color: #bbb; letter-spacing: 1px; }
+    nav { display: flex; align-items: center; gap: 8px; }
+    nav a {
+      text-decoration: none; color: #666; padding: 6px 14px;
+      font-size: 13px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase;
+      transition: color 0.3s; border-radius: 8px;
+    }
+    nav a:hover { color: #c07a8a; background: rgba(192,122,138,0.06); }
+    .menu-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .menu-toggle span { width: 26px; height: 2px; background: #c07a8a; border-radius: 2px; transition: 0.3s; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      background: linear-gradient(135deg, #faf0f3 0%, #fefbf7 30%, #f5ecef 60%, #fefbf7 100%);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(192,122,138,0.07) 0%, transparent 70%);
+      top: -200px; right: -200px; border-radius: 50%;
+      animation: float 10s ease-in-out infinite;
+    }
+    .hero::after {
+      content: ''; position: absolute; width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(233,30,99,0.05) 0%, transparent 70%);
+      bottom: -150px; left: -150px; border-radius: 50%;
+      animation: float 12s ease-in-out infinite reverse;
+    }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(40px, -40px); }
+    }
+    .hero-content { text-align: center; z-index: 1; padding: 0 20px; width: 100%; max-width: 780px; }
+    .hero-content .subtitle {
+      font-size: 12px; letter-spacing: 5px; text-transform: uppercase;
+      color: #c07a8a; font-weight: 500; margin-bottom: 20px;
+    }
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(44px, 10vw, 96px);
+      line-height: 1.05;
+      background: linear-gradient(135deg, #c07a8a, #e91e63, #c07a8a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+    .hero-content p {
+      font-size: clamp(15px, 1.2vw, 18px); color: #999; max-width: 520px; margin: 0 auto 32px;
+      line-height: 1.9;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 15px 40px;
+      background: linear-gradient(135deg, #c07a8a, #e91e63);
+      color: #fff; text-decoration: none; border-radius: 50px;
+      font-weight: 500; font-size: 14px; letter-spacing: 0.8px;
+      transition: all 0.4s; border: none; cursor: pointer;
+      box-shadow: 0 8px 30px rgba(192,122,138,0.3);
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(192,122,138,0.4); }
+    .btn-outline {
+      background: transparent; color: #c07a8a;
+      box-shadow: none; border: 1.5px solid #c07a8a;
+    }
+    .btn-outline:hover { background: #c07a8a; color: #fff; }
+    .hero-badges { margin-top: 48px; display: flex; gap: clamp(24px, 4vw, 48px); justify-content: center; flex-wrap: wrap; }
+    .hero-badges .badge { text-align: center; }
+    .hero-badges .badge .num { font-size: clamp(24px, 2.5vw, 34px); font-weight: 600; color: #c07a8a; }
+    .hero-badges .badge .label { font-size: 11px; color: #bbb; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 2px; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: clamp(60px, 8vw, 120px) clamp(20px, 5vw, 60px); }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 46px);
+      text-align: center; margin-bottom: 12px;
+    }
+    .section-subtitle {
+      text-align: center; color: #bbb; font-size: 14px;
+      max-width: 460px; margin: 0 auto clamp(36px, 5vw, 60px); line-height: 1.8;
+    }
+    .section-title .highlight { background: linear-gradient(135deg, #c07a8a, #e91e63); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    /* ── SOCIAL BAR ── */
+    .social-bar {
+      display: flex; justify-content: center; gap: 16px; margin-top: 32px;
+    }
+    .social-bar a {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: rgba(192,122,138,0.1);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; transition: all 0.4s;
+    }
+    .social-bar a:hover {
+      background: linear-gradient(135deg, #c07a8a, #e91e63);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(192,122,138,0.3);
+    }
+    .social-bar a svg { width: 24px; height: 24px; stroke: #c07a8a; stroke-width: 1.5; fill: none; transition: stroke 0.3s; }
+    .social-bar a:hover svg { stroke: #fff; }
+
+    /* ── ABOUT ── */
+    .about {
+      background: #fff;
+      display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 60px); align-items: center;
+    }
+    .about-image { position: relative; }
+    .about-image .placeholder-img {
+      width: 100%; padding-bottom: 120%;
+      background: linear-gradient(135deg, #f5ecef, #faf0f3);
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 70px; position: relative; overflow: hidden;
+    }
+    .about-image .placeholder-img::before {
+      content: '✦'; position: absolute;
+      font-size: 140px; opacity: 0.08; top: 5%; right: 5%; color: #c07a8a;
+    }
+    .about-image .exp-badge {
+      position: absolute; bottom: -16px; right: -16px;
+      background: linear-gradient(135deg, #c07a8a, #e91e63);
+      color: #fff; padding: clamp(16px, 2vw, 24px) clamp(20px, 2.5vw, 28px); border-radius: 16px;
+      text-align: center; box-shadow: 0 10px 40px rgba(192,122,138,0.3);
+    }
+    .about-image .exp-badge .num { font-size: clamp(28px, 3vw, 36px); font-weight: 700; display: block; }
+    .about-image .exp-badge .txt { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; }
+    .about-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3vw, 40px); margin-bottom: 20px; }
+    .about-text p { color: #888; line-height: 1.9; margin-bottom: 14px; font-size: 14px; }
+    .about-text .signature { font-family: 'Playfair Display', serif; font-size: clamp(20px, 2vw, 26px); color: #c07a8a; margin-top: 24px; }
+
+    /* ── SERVICES ── */
+    .services { background: linear-gradient(135deg, #fefbf7, #faf0f3); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px;
+    }
+    .service-card {
+      background: #fff; padding: clamp(28px, 3vw, 40px) clamp(24px, 3vw, 32px); border-radius: 20px;
+      text-align: center; transition: all 0.4s; cursor: default;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.03);
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #c07a8a, #e91e63);
+      transform: scaleX(0); transition: transform 0.4s;
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(192,122,138,0.08); }
+    .service-card .icon-wrap { margin-bottom: 20px; }
+    .service-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+    .service-card p { color: #aaa; font-size: 13px; line-height: 1.8; }
+
+    /* ── GALLERY ── */
+    .gallery { background: #fff; }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+    }
+    .gallery-item {
+      border-radius: 14px; overflow: hidden; cursor: pointer;
+      position: relative; background: #f5ecef;
+    }
+    .gallery-item img {
+      width: 100%; display: block; transition: all 0.4s;
+    }
+    .gallery-item:hover img { transform: scale(1.03); }
+    .gallery-item:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.06); }
+    .gallery-item .overlay {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 1;
+      background: linear-gradient(to top, rgba(45,45,45,0.5), transparent);
+      opacity: 0; transition: 0.3s;
+      display: flex; align-items: flex-end; padding: 16px;
+    }
+    .gallery-item:hover .overlay { opacity: 1; }
+    .gallery-item .overlay span { color: #fff; font-weight: 400; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; }
+
+    /* ── MODAL ── */
+    .modal {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,0.7); backdrop-filter: blur(12px);
+      align-items: center; justify-content: center;
+    }
+    .modal.active { display: flex; }
+    .modal-content {
+      background: #fff; border-radius: 24px; padding: 36px;
+      max-width: 420px; width: 90%; text-align: center;
+      animation: modalIn 0.35s ease;
+    }
+    @keyframes modalIn {
+      from { transform: scale(0.85) translateY(30px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .modal-content .big-ico { font-size: 56px; margin-bottom: 12px; color: #c07a8a; }
+    .modal-content h3 { font-size: 22px; margin-bottom: 8px; }
+    .modal-content p { color: #888; line-height: 1.7; margin-bottom: 20px; font-size: 14px; }
+    .modal-close {
+      background: #f5f5f5; border: none; padding: 12px 32px; border-radius: 50px;
+      cursor: pointer; font-weight: 500; font-size: 13px; transition: 0.3s;
+    }
+    .modal-close:hover { background: #c07a8a; color: #fff; }
+
+    /* ── PACKAGES ── */
+    .packages { background: linear-gradient(135deg, #faf0f3, #fefbf7); }
+    .packages-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px;
+    }
+    .package-card {
+      background: #fff; border-radius: 24px; padding: clamp(32px, 4vw, 48px) clamp(24px, 3vw, 36px);
+      text-align: center; transition: all 0.4s;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.03);
+      position: relative;
+    }
+    .package-card.featured {
+      border: 1.5px solid #c07a8a;
+      box-shadow: 0 16px 48px rgba(192,122,138,0.12);
+    }
+    .package-card.featured .featured-badge {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, #c07a8a, #e91e63);
+      color: #fff; padding: 5px 22px; border-radius: 50px;
+      font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
+    }
+    .package-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(192,122,138,0.06); }
+    .package-card.featured:hover { transform: translateY(-5px); }
+    .package-card .pkg-icon { font-size: 36px; margin-bottom: 14px; color: #c07a8a; }
+    .package-card h3 { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
+    .package-card .price {
+      font-size: clamp(34px, 4vw, 44px); font-weight: 600; color: #c07a8a;
+      margin: 14px 0;
+    }
+    .package-card .price span { font-size: 14px; color: #ccc; font-weight: 400; }
+    .package-card ul { list-style: none; margin: 20px 0; }
+    .package-card ul li {
+      padding: 7px 0; color: #888; font-size: 13px;
+      border-bottom: 1px solid #f7f7f7;
+    }
+    .package-card ul li:last-child { border-bottom: none; }
+    .package-card ul li::before { content: '— '; color: #c07a8a; font-weight: 300; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: #fff; }
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+    }
+    .testimonial-card {
+      background: linear-gradient(135deg, #fefbf7, #faf0f3);
+      border-radius: 20px; padding: 32px;
+      transition: 0.3s;
+    }
+    .testimonial-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.04); }
+    .testimonial-card .stars { color: #d4af37; font-size: 16px; margin-bottom: 14px; letter-spacing: 2px; }
+    .testimonial-card p { color: #888; line-height: 1.8; font-size: 13px; font-style: italic; margin-bottom: 18px; }
+    .testimonial-card .author { display: flex; align-items: center; gap: 12px; }
+    .testimonial-card .author .avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, #c07a8a, #e91e63);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 500; font-size: 16px; font-family: 'Playfair Display', serif;
+    }
+    .testimonial-card .author .name { font-weight: 500; font-size: 14px; }
+    .testimonial-card .author .role { font-size: 11px; color: #ccc; }
+
+    /* ── CONTACT ── */
+    .contact {
+      background: linear-gradient(135deg, #1a1a2e, #231b2e);
+      color: #fff; text-align: center;
+    }
+    .contact h2 { color: #fff; }
+    .contact .section-subtitle { color: rgba(255,255,255,0.5); }
+    .contact-info-wrap {
+      max-width: 520px; margin: 0 auto;
+    }
+    .contact-info-wrap h3 { font-size: 22px; font-weight: 500; margin-bottom: 8px; }
+    .contact-info-wrap .intro { color: rgba(255,255,255,0.5); font-size: 14px; margin-bottom: 32px; line-height: 1.8; }
+    .contact-card {
+      background: rgba(255,255,255,0.04);
+      border-radius: 20px; padding: 32px;
+      margin-bottom: 16px;
+    }
+    .contact-card p {
+      color: rgba(255,255,255,0.7); line-height: 1.9; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 14px;
+    }
+    .contact-card .contact-highlight {
+      font-size: 18px; font-weight: 500; color: #fff;
+      text-decoration: none; transition: color 0.3s;
+    }
+    .contact-card .contact-highlight:hover { color: #e91e63; }
+    .contact-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 36px; border-radius: 50px;
+      text-decoration: none; font-weight: 500; font-size: 14px;
+      transition: all 0.4s; margin: 6px;
+    }
+    .contact-cta-whatsapp {
+      background: #25d366; color: #fff;
+      box-shadow: 0 8px 30px rgba(37,211,102,0.3);
+    }
+    .contact-cta-whatsapp:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(37,211,102,0.4); }
+    .contact-cta-instagram {
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      color: #fff;
+      box-shadow: 0 8px 30px rgba(220,39,67,0.3);
+    }
+    .contact-cta-instagram:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(220,39,67,0.4); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111122; color: rgba(255,255,255,0.35);
+      text-align: center; padding: 28px 20px; font-size: 12px; letter-spacing: 0.5px;
+    }
+    footer span { color: #c07a8a; }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0; transform: translateY(30px);
+      transition: all 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE – TABLET ── */
+    @media (max-width: 900px) {
+      header { padding: 14px 24px; }
+      header.scrolled { padding: 10px 24px; }
+      section { padding: 50px 24px; }
+      .about { grid-template-columns: 1fr; }
+      .about-image { max-width: 400px; margin: 0 auto; }
+      .about-image .exp-badge { right: -8px; bottom: -8px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: rgba(255,255,255,0.98); backdrop-filter: blur(12px); padding: 16px 24px; flex-direction: column; align-items: stretch; gap: 2px; box-shadow: 0 20px 40px rgba(0,0,0,0.06); }
+      nav.open { display: flex; }
+      nav a { padding: 12px 16px; font-size: 13px; }
+      .menu-toggle { display: flex; }
+      .package-card.featured { transform: none; }
+      .package-card.featured:hover { transform: translateY(-5px); }
+    }
+
+    /* ── RESPONSIVE – MOBILE ── */
+    @media (max-width: 540px) {
+      header { padding: 12px 16px; }
+      header.scrolled { padding: 10px 16px; }
+      section { padding: 44px 16px; }
+      .hero { min-height: 90vh; }
+      .hero-btns { flex-direction: column; align-items: center; }
+      .hero-btns .btn { width: 100%; max-width: 280px; justify-content: center; }
+      .hero-badges { gap: 20px; }
+      .hero-badges .badge { min-width: 70px; }
+      .about-image .exp-badge { position: relative; bottom: auto; right: auto; margin-top: -30px; margin-bottom: 10px; display: inline-block; padding: 14px 20px; }
+      .about-image .placeholder-img { padding-bottom: 80%; }
+      .services-grid { grid-template-columns: 1fr; gap: 16px; }
+      .service-card { padding: 28px 22px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .packages-grid { gap: 16px; }
+      .package-card { padding: 28px 20px; }
+      .testimonials-grid { gap: 16px; }
+      .testimonial-card { padding: 24px; }
+      .section-subtitle { max-width: 100%; }
+      nav { padding: 12px 16px; }
+      .service-card .ico { width: 40px; height: 40px; }
+      .contact-cta { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── HEADER ─── -->
+  <header id="header">
+    <div class="logo">DecoEvents<span>Decoración de Fiestas</span></div>
+    <nav id="nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#sobre-mi">Sobre Mí</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#galeria">Galería</a>
+      <a href="#paquetes">Paquetes</a>
+      <a href="#testimonios">Testimonios</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="menu-toggle" id="menuToggle">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <div class="subtitle">Diseño &amp; Sofisticaci&oacute;n</div>
+      <h1>DecoEvents</h1>
+      <p>Transformamos tus sue&ntilde;os en celebraciones inolvidables. Decoraci&oacute;n artesanal con un estilo &uacute;nico y refinado.</p>
+      <div class="hero-btns">
+        <a href="#paquetes" class="btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          Ver Paquetes
+        </a>
+        <a href="#contacto" class="btn btn-outline">Contáctame</a>
+      </div>
+      <div class="social-bar">
+        <a href="https://www.instagram.com/decoevents.2026?igsh=ajF2YTVwZmN1YTQz" target="_blank" title="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.2"/></svg>
+        </a>
+        <a href="https://wa.me/34635466212" target="_blank" title="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </a>
+      </div>
+      <div class="hero-badges">
+        <div class="badge"><div class="num">150+</div><div class="label">Eventos</div></div>
+        <div class="badge"><div class="num">98%</div><div class="label">Satisfacci&oacute;n</div></div>
+        <div class="badge"><div class="num">5</div><div class="label">Valoraci&oacute;n ★</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ─── -->
+  <section class="about" id="sobre-mi">
+    <div class="about-image fade-in">
+      <div class="placeholder-img">✦</div>
+      
+    </div>
+    <div class="about-text fade-in">
+      <h2>Detr&aacute;s de <span class="highlight">DecoEvents</span></h2>
+      <p>Soy Raquel, madre de Lara y Aitor, y desde que tengo uso de raz&oacute;n me ha apasionado convertir espacios en lugares m&aacute;gicos. Mi pasi&oacute;n por la decoraci&oacute;n naci&oacute; cuando organic&eacute; la primera fiesta de mi hija y vi c&oacute;mo los detalles pod&iacute;an transformar un momento especial en un recuerdo inolvidable.</p>
+      <p>Con m&aacute;s de 10 a&ntilde;os de experiencia en el sector, me he dedicado a dise&ntilde;ar escenarios personalizados para cada celebraci&oacute;n. Cada elemento es elegido con esmero para reflejar la personalidad del homenajeado.</p>
+      <p>Trabajo con materiales de la m&aacute;s alta calidad y las &uacute;ltimas tendencias para garantizar que tu fiesta sea tan &uacute;nica como t&uacute;.</p>
+      <div class="signature">— Raquel</div>
+    </div>
+  </section>
+
+  <!-- ─── SERVICES ─── -->
+  <section class="services" id="servicios">
+    <h2 class="section-title">Mis <span class="highlight">Servicios</span></h2>
+    <p class="section-subtitle">De la idea a la realidad &mdash; cada servicio est&aacute; pensado para hacer brillar tu celebraci&oacute;n.</p>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="icon-wrap">
+          <svg class="ico" viewBox="0 0 48 48"><path d="M8 26c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke-linecap="round"/><path d="M4 26c0-11.046 8.954-20 20-20s20 8.954 20 20" stroke-linecap="round"/><path d="M24 24v8" stroke-linecap="round"/><path d="M16 32v6" stroke-linecap="round"/><path d="M32 32v6" stroke-linecap="round"/><path d="M10 38h28" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Arcos &amp; Guirnaldas</h3>
+        <p>Arcos org&aacute;nicos, guirnaldas de papel y tela. Dise&ntilde;os personalizados en tonos pastel, tem&aacute;ticos o minimalistas.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="icon-wrap">
+          <svg class="ico" viewBox="0 0 48 48"><rect x="8" y="18" width="32" height="24" rx="4"/><path d="M16 18V6h16v12" stroke-linecap="round"/><path d="M12 12h24" stroke-linecap="round"/><path d="M20 26h8" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Mesas Dulces</h3>
+        <p>Buffets de postres decorados con cake toppers, backdrop y vajilla coordinada. Una experiencia visual &uacute;nica.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="icon-wrap">
+          <svg class="ico" viewBox="0 0 48 48"><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="6"/><path d="M24 6v4" stroke-linecap="round"/><path d="M24 38v4" stroke-linecap="round"/><path d="M38 24h-4" stroke-linecap="round"/><path d="M14 24h-4" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Centros de Mesa</h3>
+        <p>Arreglos florales, velas y composiciones &uacute;nicas que roban miradas. Artesan&iacute;a pura para cada invitado.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="icon-wrap">
+          <svg class="ico" viewBox="0 0 48 48"><rect x="6" y="12" width="36" height="26" rx="3"/><circle cx="20" cy="24" r="6"/><path d="M26 22l8-5v14l-8-5z"/><path d="M6 16h36"/></svg>
+        </div>
+        <h3>Rinc&oacute;n de Fotos</h3>
+        <p>Photobooth con fondos instagrameables e iluminaci&oacute;n cuidadosamente dise&ntilde;ada. El alma de la fiesta.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="icon-wrap">
+          <svg class="ico" viewBox="0 0 48 48"><path d="M12 34c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke-linecap="round"/><circle cx="24" cy="14" r="7"/><path d="M8 42c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Eventos Infantiles</h3>
+        <p>Fiestas tem&aacute;ticas con decoraci&oacute;n 360&deg; para los m&aacute;s peque&ntilde;os. Magia y diversi&oacute;n garantizadas.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="icon-wrap">
+          <svg class="ico" viewBox="0 0 48 48"><polygon points="24,6 29,18 42,20 32,28 34,42 24,34 14,42 16,28 6,20 19,18"/></svg>
+        </div>
+        <h3>Eventos Elegantes</h3>
+        <p>Celebraciones sofisticadas para adultos: 15, 18, 50 y m&aacute;s. Estilo moderno con toques de lujo y distinci&oacute;n.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── GALLERY ─── -->
+  <section class="gallery" id="galeria">
+    <h2 class="section-title">Nuestra <span class="highlight">Galer&iacute;a</span></h2>
+    <p class="section-subtitle">Cada imagen cuenta una historia. Mira lo que hemos creado para nuestras clientas.</p>
+<div class="gallery-grid">
+      <div class="gallery-item fade-in" data-title="Arco de Globos"><img src="./decoevents/img/arcoDeGlovos.jpg" alt="Arco de Globos"><div class="overlay"><span>Arco de Globos</span></div></div>
+      <div class="gallery-item fade-in" data-title="Mesa Dulce"><img src="./decoevents/img/mesaConComidaDulce.jpg" alt="Mesa Dulce"><div class="overlay"><span>Mesa Dulce</span></div></div>
+      <div class="gallery-item fade-in" data-title="Decoración Temática"><img src="./decoevents/img/decoracionTematizadaPesonajesFavoritos.jpg" alt="Decoración Temática"><div class="overlay"><span>Decoraci&oacute;n Tem&aacute;tica</span></div></div>
+      <div class="gallery-item fade-in" data-title="Centro de Mesa Floral"><img src="./decoevents/img/centroDeMesaConFlores.jpg" alt="Centro de Mesa Floral"><div class="overlay"><span>Centro de Mesa Floral</span></div></div>
+    </div>
+  </section>
+
+  <!-- ─── MODAL ─── -->
+  <div class="modal" id="galleryModal">
+    <div class="modal-content">
+      <div class="big-ico" id="modalIco">✦</div>
+      <h3 id="modalTitle">T&iacute;tulo</h3>
+      <p>Este diseño fue creado con dedicación para una clienta especial. Cada detalle fue pensado para hacer de su celebración un momento único e irrepetible.</p>
+      <p style="font-size:12px;color:#ccc;">¿Quieres algo similar? <a href="#contacto" style="color:#c07a8a;">Contáctame</a></p>
+      <br>
+      <button class="modal-close" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- ─── PACKAGES ─── -->
+  <section class="packages" id="paquetes">
+    <h2 class="section-title">Paquetes <span class="highlight">Especiales</span></h2>
+    <p class="section-subtitle">Elige el plan que mejor se adapte a tu celebraci&oacute;n. Todos incluyen asesor&iacute;a personalizada.</p>
+    <div class="packages-grid">
+      <div class="package-card fade-in">
+        <div class="pkg-icon">◈</div>
+        <h3>B&aacute;sico</h3>
+        <div class="price">149<span>€ / evento</span></div>
+        <ul>
+          <li>Arco de globos sencillo</li>
+          <li>Centros de mesa (x6)</li>
+          <li>Manteler&iacute;a b&aacute;sica</li>
+          <li>Globos decorativos (x20)</li>
+          <li>Asesor&iacute;a online</li>
+        </ul>
+        <a href="#contacto" class="btn" style="padding:12px 32px;font-size:12px;">Lo Quiero</a>
+      </div>
+      <div class="package-card featured fade-in">
+        <div class="featured-badge">M&aacute;s Popular</div>
+        <div class="pkg-icon">❋</div>
+        <h3>Premium</h3>
+        <div class="price">299<span>€ / evento</span></div>
+        <ul>
+          <li>Arco org&aacute;nico grande</li>
+          <li>Mesa dulce completa</li>
+          <li>Centros de mesa (x10)</li>
+          <li>Rinc&oacute;n de fotos + accesorios</li>
+          <li>Globos con helio (x30)</li>
+          <li>Cake topper personalizado</li>
+          <li>Montaje &amp; desmontaje</li>
+        </ul>
+        <a href="#contacto" class="btn" style="padding:12px 32px;font-size:12px;">Lo Quiero</a>
+      </div>
+      <div class="package-card fade-in">
+        <div class="pkg-icon">✧</div>
+        <h3>VIP</h3>
+        <div class="price">499<span>€ / evento</span></div>
+        <ul>
+          <li>Decoraci&oacute;n completa del sal&oacute;n</li>
+          <li>Arco premium + guirnaldas</li>
+          <li>Mesa dulce XXL</li>
+          <li>Centros de mesa (x15)</li>
+          <li>Photobooth profesional</li>
+          <li>Letrero luminoso personalizado</li>
+          <li>Detalles para invitados (x30)</li>
+          <li>Coordinadora el d&iacute;a del evento</li>
+        </ul>
+        <a href="#contacto" class="btn" style="padding:12px 32px;font-size:12px;">Lo Quiero</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIALS ─── -->
+  <section class="testimonials" id="testimonios">
+    <h2 class="section-title">Lo Que Dicen <span class="highlight">Mis Clientes</span></h2>
+    <p class="section-subtitle">La satisfacci&oacute;n de mis clientas es mi mejor carta de presentaci&oacute;n.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>"La fiesta de cumplea&ntilde;os de mi hija Ana, de 8 a&ntilde;os, fue todo un &eacute;xito gracias a DecoEvents. La tem&aacute;tica de Capivaras qued&oacute; preciosa, cada detalle estaba cuidado al m&aacute;ximo. Los ni&ntilde;os fliparon y yo no pod&iacute;a dejar de mirar la decoraci&oacute;n. &iexcl;Repetiremos sin duda!"</p>
+        <div class="author">
+          <div class="avatar">R</div>
+          <div><div class="name">Raquel</div><div class="role">Cumplea&ntilde;os de Ana (8 a&ntilde;os)</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>"Mi hijo Adri&agrave;, de 8 a&ntilde;os, es fan&aacute;tico de Dragon Ball y le hicimos una fiesta tem&aacute;tica incre&iacute;ble. El arco de globos con los colores de Goku, las esferas del drag&oacute;n decorativas... &iexcl;Fue alucinante! Todos los compis del cole quer&iacute;an saber qui&eacute;n lo hab&iacute;a organizado."</p>
+        <div class="author">
+          <div class="avatar">R</div>
+          <div><div class="name">Raquel</div><div class="role">Cumplea&ntilde;os de Adri&agrave; (8 a&ntilde;os)</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p>"Mi hija Sara es fan del K-pop y quer&iacute;a una fiesta inolvidable. DecoEvents super&oacute; todas mis expectativas: photocall con luces de neón, decoraci&oacute;n inspirada en sus grupos favoritos... &iexcl;Fue una pasada! Todav&iacute;a hay amigas que me preguntan cu&aacute;ndo repetimos."</p>
+        <div class="author">
+          <div class="avatar">E</div>
+          <div><div class="name">Eli C.</div><div class="role">Fiesta K-pop de Sara</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ─── -->
+  <section class="contact" id="contacto">
+    <h2 class="section-title" style="color:#fff;">Hagamos Realidad <span class="highlight">Tu Fiesta</span></h2>
+    <p class="section-subtitle">Cu&eacute;ntame sobre tu evento y te dar&eacute; una cotizaci&oacute;n personalizada.</p>
+    <div class="contact-info-wrap fade-in">
+      <h3>Cont&aacute;ctame</h3>
+      <p class="intro">No uso formularios, prefiero hablar directamente contigo. Escr&iacute;beme por WhatsApp o Instagram y te responder&eacute; en menos de 24 horas.</p>
+      <div class="contact-card">
+        <p>
+          <svg class="ico-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="https://wa.me/34635466212" class="contact-highlight" target="_blank">+34 635 46 62 12</a>
+        </p>
+        <p>
+          <svg class="ico-sm" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.2"/></svg>
+          <a href="https://www.instagram.com/decoevents.2026?igsh=ajF2YTVwZmN1YTQz" class="contact-highlight" target="_blank">@decoevents.2026</a>
+        </p>
+        <p>
+          <svg class="ico-sm" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Santa Perpetua de Mogoda
+        </p>
+      </div>
+      <a href="https://wa.me/34635466212" target="_blank" class="contact-cta contact-cta-whatsapp">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Escribir por WhatsApp
+      </a>
+      <a href="https://www.instagram.com/decoevents.2026?igsh=ajF2YTVwZmN1YTQz" target="_blank" class="contact-cta contact-cta-instagram">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.2"/></svg>
+        Seguir en Instagram
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    &copy; 2026 <span>DecoEvents</span> &mdash; Santa Perpetua de Mogoda &middot; Hecho con ❤️ para cada celebraci&oacute;n.
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 60));
+
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      document.getElementById('nav').classList.toggle('open');
+    });
+    document.querySelectorAll('#nav a').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('nav').classList.remove('open'));
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    const modal = document.getElementById('galleryModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalIco = document.getElementById('modalIco');
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', () => {
+        modalTitle.textContent = item.dataset.title;
+        modalIco.textContent = '✦';
+        modal.classList.add('active');
+      });
+    });
+    function closeModal() { modal.classList.remove('active'); }
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  </script>
+
+</body>
+</html>
