@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Calculadora Ganador-Empate (1X / X2)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-inner: #0f172a;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100dvh;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .btn-clear {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-clear:active {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--card-inner);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus {
+      border-color: var(--blue);
+    }
+
+    input::placeholder {
+      color: #475569;
+      font-weight: 500;
+    }
+
+    .quick-stakes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .chip {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 0;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip:active {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--text);
+    }
+
+    .odds-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .results {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stake-box {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.08s, border-color 0.15s;
+    }
+
+    .stake-box:active {
+      transform: scale(0.98);
+      border-color: var(--blue);
+    }
+
+    .stake-box .title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .stake-box .amount {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .stake-box .copy-hint {
+      font-size: 0.72rem;
+      color: var(--blue);
+      margin-top: 2px;
+    }
+
+    .summary-box {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .summary-box.warning {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    .summary-box.neutral {
+      background: var(--card);
+      border-color: var(--border);
+    }
+
+    .summary-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .summary-main .label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .summary-main .odds-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .summary-box.warning .odds-value {
+      color: var(--danger);
+    }
+
+    .summary-box.neutral .odds-value {
+      color: var(--muted);
+    }
+
+    .summary-meta {
+      text-align: right;
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .summary-meta strong {
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .alert-text {
+      display: none;
+      font-size: 0.8rem;
+      color: var(--danger);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .alert-text.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Ganador + Empate</h1>
+      <button type="button" class="btn-clear" id="btnClear">Limpiar</button>
+    </header>
+
+    <section class="card">
+      <div class="field">
+        <label for="stake">Cantidad total (€)</label>
+        <input id="stake" type="text" inputmode="decimal" placeholder="Ej: 50" autocomplete="off">
+        <div class="quick-stakes">
+          <button type="button" class="chip" data-val="10">10 €</button>
+          <button type="button" class="chip" data-val="20">20 €</button>
+          <button type="button" class="chip" data-val="50">50 €</button>
+          <button type="button" class="chip" data-val="100">100 €</button>
+        </div>
+      </div>
+
+      <div class="odds-grid">
+        <div class="field">
+          <label for="oddsWin">Cuota Win</label>
+          <input id="oddsWin" type="text" inputmode="decimal" placeholder="Ej: 2.10" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="oddsDraw">Cuota Empate</label>
+          <input id="oddsDraw" type="text" inputmode="decimal" placeholder="Ej: 3.40" autocomplete="off">
+        </div>
+      </div>
+    </section>
+
+    <section class="results">
+      <div class="result-grid">
+        <div class="stake-box" id="boxWin" data-copy="">
+          <span class="title">Meter al Win</span>
+          <span class="amount" id="outWin">--</span>
+          <span class="copy-hint" id="hintWin">Toca para copiar</span>
+        </div>
+        <div class="stake-box" id="boxDraw" data-copy="">
+          <span class="title">Meter al Empate</span>
+          <span class="amount" id="outDraw">--</span>
+          <span class="copy-hint" id="hintDraw">Toca para copiar</span>
+        </div>
+      </div>
+
+      <div class="summary-box neutral" id="summaryBox">
+        <div class="summary-main">
+          <span class="label">Cuota resultante</span>
+          <span class="odds-value" id="outOdds">--</span>
+        </div>
+        <div class="summary-meta">
+          <span>Retorno: <strong id="outReturn">--</strong></span>
+          <span>Beneficio: <strong id="outProfit">--</strong></span>
+        </div>
+      </div>
+
+      <div class="alert-text" id="alertLoss">
+        Cuota resultante inferior a 1.00 (pérdida garantizada).
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const elStake = document.getElementById('stake');
+    const elWin = document.getElementById('oddsWin');
+    const elDraw = document.getElementById('oddsDraw');
+
+    const outWin = document.getElementById('outWin');
+    const outDraw = document.getElementById('outDraw');
+    const outOdds = document.getElementById('outOdds');
+    const outReturn = document.getElementById('outReturn');
+    const outProfit = document.getElementById('outProfit');
+
+    const boxWin = document.getElementById('boxWin');
+    const boxDraw = document.getElementById('boxDraw');
+    const hintWin = document.getElementById('hintWin');
+    const hintDraw = document.getElementById('hintDraw');
+    const summaryBox = document.getElementById('summaryBox');
+    const alertLoss = document.getElementById('alertLoss');
+
+    function parseNum(value) {
+      if (!value) return NaN;
+      return parseFloat(value.trim().replace(',', '.'));
+    }
+
+    function formatMoney(num) {
+      return num.toFixed(2) + ' €';
+    }
+
+    function resetOutputs() {
+      outWin.textContent = '--';
+      outDraw.textContent = '--';
+      outOdds.textContent = '--';
+      outReturn.textContent = '--';
+      outProfit.textContent = '--';
+      boxWin.dataset.copy = '';
+      boxDraw.dataset.copy = '';
+      summaryBox.className = 'summary-box neutral';
+      alertLoss.classList.remove('show');
+    }
+
+    function calculate() {
+      const stake = parseNum(elStake.value);
+      const oWin = parseNum(elWin.value);
+      const oDraw = parseNum(elDraw.value);
+
+      if (!(stake > 0) || !(oWin > 1) || !(oDraw > 1)) {
+        resetOutputs();
+        return;
+      }
+
+      const sumOdds = oWin + oDraw;
+      const resultingOdds = (oWin * oDraw) / sumOdds;
+
+      // Redondeo a 2 decimales asegurando que la suma sea exacta al stake total
+      const stakeWin = Math.round((stake * (oDraw / sumOdds)) * 100) / 100;
+      const stakeDraw = Math.round((stake - stakeWin) * 100) / 100;
+
+      const expectedReturn = stake * resultingOdds;
+      const profit = expectedReturn - stake;
+
+      outWin.textContent = formatMoney(stakeWin);
+      outDraw.textContent = formatMoney(stakeDraw);
+      outOdds.textContent = resultingOdds.toFixed(3);
+      outReturn.textContent = formatMoney(expectedReturn);
+      outProfit.textContent = (profit >= 0 ? '+' : '') + formatMoney(profit);
+
+      boxWin.dataset.copy = stakeWin.toFixed(2);
+      boxDraw.dataset.copy = stakeDraw.toFixed(2);
+
+      if (resultingOdds <= 1) {
+        summaryBox.className = 'summary-box warning';
+        alertLoss.classList.add('show');
+      } else {
+        summaryBox.className = 'summary-box';
+        alertLoss.classList.remove('show');
+      }
+    }
+
+    function copyValue(box, hintEl) {
+      const val = box.dataset.copy;
+      if (!val) return;
+
+      const showCopied = () => {
+        hintEl.textContent = '¡Copiado!';
+        setTimeout(() => { hintEl.textContent = 'Toca para copiar'; }, 1200);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(showCopied).catch(() => fallbackCopy(val, showCopied));
+      } else {
+        fallbackCopy(val, showCopied);
+      }
+    }
+
+    function fallbackCopy(text, onDone) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        onDone();
+      } catch (_) {}
+      document.body.removeChild(temp);
+    }
+
+    // Cálculo instantáneo al escribir y selección automática al tocar el campo
+    [elStake, elWin, elDraw].forEach(input => {
+      input.addEventListener('input', calculate);
+      input.addEventListener('focus', () => input.select());
+    });
+
+    // Atajos de cantidad
+    document.querySelectorAll('.chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        elStake.value = btn.dataset.val;
+        calculate();
+        if (!elWin.value) elWin.focus();
+      });
+    });
+
+    // Copiar con un toque
+    boxWin.addEventListener('click', () => copyValue(boxWin, hintWin));
+    boxDraw.addEventListener('click', () => copyValue(boxDraw, hintDraw));
+
+    // Limpiar todo
+    document.getElementById('btnClear').addEventListener('click', () => {
+      elStake.value = '';
+      elWin.value = '';
+      elDraw.value = '';
+      resetOutputs();
+      elStake.focus();
+    });
+  </script>
+</body>
+</html>

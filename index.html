@@ -115,6 +115,8 @@
     .hero-badges .badge { text-align: center; }
     .hero-badges .badge .num { font-size: clamp(24px, 2.5vw, 34px); font-weight: 600; color: #c07a8a; }
     .hero-badges .badge .label { font-size: 11px; color: #bbb; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 2px; }
+    .badge-stars { color: #d4af37; font-size: 14px; letter-spacing: 3px; display: block; margin-top: 2px; }
+    .badge-sub { font-size: 9px; color: #ccc; text-transform: uppercase; letter-spacing: 1px; margin-top: 1px; }
 
     /* ── SECTION COMMON ── */
     section { padding: clamp(60px, 8vw, 120px) clamp(20px, 5vw, 60px); }
@@ -149,32 +151,48 @@
 
     /* ── ABOUT ── */
     .about {
-      background: #fff;
-      display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 60px); align-items: center;
+      background: linear-gradient(135deg, #fefbf7 0%, #faf0f3 100%);
+      position: relative; overflow: hidden; text-align: center;
     }
-    .about-image { position: relative; }
-    .about-image .placeholder-img {
-      width: 100%; padding-bottom: 120%;
-      background: linear-gradient(135deg, #f5ecef, #faf0f3);
-      border-radius: 20px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 70px; position: relative; overflow: hidden;
+    .about-deco {
+      position: absolute; inset: 0; pointer-events: none;
     }
-    .about-image .placeholder-img::before {
-      content: '✦'; position: absolute;
-      font-size: 140px; opacity: 0.08; top: 5%; right: 5%; color: #c07a8a;
+    .about-deco span {
+      position: absolute; font-size: 22px; color: #c07a8a; opacity: 0.12;
+      animation: floatDeco 6s ease-in-out infinite;
     }
-    .about-image .exp-badge {
-      position: absolute; bottom: -16px; right: -16px;
+    .about-deco span:nth-child(1) { top: 8%; left: 6%; font-size: 30px; animation-delay: 0s; }
+    .about-deco span:nth-child(2) { top: 12%; right: 10%; font-size: 18px; animation-delay: 1.5s; }
+    .about-deco span:nth-child(3) { bottom: 18%; left: 8%; font-size: 16px; animation-delay: 3s; }
+    .about-deco span:nth-child(4) { bottom: 10%; right: 6%; font-size: 26px; animation-delay: 4.5s; }
+    .about-deco span:nth-child(5) { top: 40%; left: 3%; font-size: 12px; animation-delay: 2s; }
+    .about-deco span:nth-child(6) { top: 50%; right: 3%; font-size: 14px; animation-delay: 3.5s; }
+    @keyframes floatDeco {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(12deg); }
+    }
+    .about-content {
+      max-width: 680px; margin: 0 auto; position: relative; z-index: 1;
+    }
+    .about-badge {
+      display: inline-flex; align-items: center; gap: 10px;
       background: linear-gradient(135deg, #c07a8a, #e91e63);
-      color: #fff; padding: clamp(16px, 2vw, 24px) clamp(20px, 2.5vw, 28px); border-radius: 16px;
-      text-align: center; box-shadow: 0 10px 40px rgba(192,122,138,0.3);
+      color: #fff; padding: 10px 22px; border-radius: 50px; margin-bottom: 24px;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.5px;
+      box-shadow: 0 8px 30px rgba(192,122,138,0.25);
     }
-    .about-image .exp-badge .num { font-size: clamp(28px, 3vw, 36px); font-weight: 700; display: block; }
-    .about-image .exp-badge .txt { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; }
-    .about-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3vw, 40px); margin-bottom: 20px; }
-    .about-text p { color: #888; line-height: 1.9; margin-bottom: 14px; font-size: 14px; }
-    .about-text .signature { font-family: 'Playfair Display', serif; font-size: clamp(20px, 2vw, 26px); color: #c07a8a; margin-top: 24px; }
+    .about-badge .badge-num { font-size: 22px; font-weight: 800; }
+    .about-content h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3vw, 40px); margin-bottom: 24px; }
+    .about-content p { color: #777; line-height: 2; margin-bottom: 16px; font-size: 15px; max-width: 580px; margin-left: auto; margin-right: auto; }
+    .about-content .about-quote {
+      font-family: 'Playfair Display', serif; font-size: clamp(18px, 2vw, 24px);
+      color: #c07a8a; line-height: 1.6; margin: 28px auto; max-width: 500px;
+      padding: 20px 0; border-top: 2px solid #f0e0e4; border-bottom: 2px solid #f0e0e4;
+    }
+    .about-content .signature {
+      font-family: 'Playfair Display', serif; font-size: clamp(20px, 2vw, 28px);
+      color: #c07a8a; margin-top: 20px;
+    }
 
     /* ── SERVICES ── */
     .services { background: linear-gradient(135deg, #fefbf7, #faf0f3); }
@@ -194,32 +212,56 @@
     }
     .service-card:hover::before { transform: scaleX(1); }
     .service-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(192,122,138,0.08); }
-    .service-card .icon-wrap { margin-bottom: 20px; }
+    .service-card .icon-wrap {
+      margin-bottom: 20px;
+      width: 72px; height: 72px; margin-left: auto; margin-right: auto;
+      background: linear-gradient(135deg, rgba(192,122,138,0.08), rgba(233,30,99,0.05));
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      transition: all 0.4s;
+    }
+    .service-card:hover .icon-wrap {
+      background: linear-gradient(135deg, rgba(192,122,138,0.15), rgba(233,30,99,0.1));
+      transform: scale(1.06);
+    }
+    .service-card .ico { width: 32px; height: 32px; }
     .service-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
     .service-card p { color: #aaa; font-size: 13px; line-height: 1.8; }
 
     /* ── GALLERY ── */
     .gallery { background: #fff; }
     .gallery-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px;
     }
     .gallery-item {
-      border-radius: 14px; overflow: hidden; cursor: pointer;
-      position: relative; background: #f5ecef;
+      border-radius: 16px; overflow: hidden; cursor: pointer;
+      position: relative; background: #f5ecef; aspect-ratio: 1;
     }
+    .gallery-item:first-child { grid-row: span 2; aspect-ratio: auto; }
     .gallery-item img {
-      width: 100%; display: block; transition: all 0.4s;
+      width: 100%; height: 100%; display: block; object-fit: cover;
+      transition: all 0.6s;
     }
-    .gallery-item:hover img { transform: scale(1.03); }
-    .gallery-item:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.06); }
+    .gallery-item:hover img { transform: scale(1.08); }
     .gallery-item .overlay {
-      position: absolute; bottom: 0; left: 0; right: 0; z-index: 1;
-      background: linear-gradient(to top, rgba(45,45,45,0.5), transparent);
-      opacity: 0; transition: 0.3s;
-      display: flex; align-items: flex-end; padding: 16px;
+      position: absolute; inset: 0; z-index: 1;
+      background: rgba(0,0,0,0.45);
+      opacity: 0; transition: all 0.4s;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; padding: 20px;
     }
     .gallery-item:hover .overlay { opacity: 1; }
-    .gallery-item .overlay span { color: #fff; font-weight: 400; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; }
+    .gallery-item .overlay .zoom-icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(255,255,255,0.2); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: #fff; transform: scale(0.7); transition: all 0.4s;
+    }
+    .gallery-item:hover .overlay .zoom-icon { transform: scale(1); }
+    .gallery-item .overlay span {
+      color: #fff; font-weight: 400; font-size: 13px; letter-spacing: 1px; text-transform: uppercase;
+      transform: translateY(10px); transition: all 0.4s;
+    }
+    .gallery-item:hover .overlay span { transform: translateY(0); }
 
     /* ── MODAL ── */
     .modal {
@@ -370,9 +412,7 @@
       header { padding: 14px 24px; }
       header.scrolled { padding: 10px 24px; }
       section { padding: 50px 24px; }
-      .about { grid-template-columns: 1fr; }
-      .about-image { max-width: 400px; margin: 0 auto; }
-      .about-image .exp-badge { right: -8px; bottom: -8px; }
+      .about { padding: 50px 24px; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
       nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: rgba(255,255,255,0.98); backdrop-filter: blur(12px); padding: 16px 24px; flex-direction: column; align-items: stretch; gap: 2px; box-shadow: 0 20px 40px rgba(0,0,0,0.06); }
       nav.open { display: flex; }
@@ -392,8 +432,8 @@
       .hero-btns .btn { width: 100%; max-width: 280px; justify-content: center; }
       .hero-badges { gap: 20px; }
       .hero-badges .badge { min-width: 70px; }
-      .about-image .exp-badge { position: relative; bottom: auto; right: auto; margin-top: -30px; margin-bottom: 10px; display: inline-block; padding: 14px 20px; }
-      .about-image .placeholder-img { padding-bottom: 80%; }
+      .about-content p { font-size: 14px; }
+      .about-content .about-quote { font-size: 18px; padding: 16px 0; }
       .services-grid { grid-template-columns: 1fr; gap: 16px; }
       .service-card { padding: 28px 22px; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -451,22 +491,30 @@
       <div class="hero-badges">
         <div class="badge"><div class="num">150+</div><div class="label">Eventos</div></div>
         <div class="badge"><div class="num">98%</div><div class="label">Satisfacci&oacute;n</div></div>
-        <div class="badge"><div class="num">5</div><div class="label">Valoraci&oacute;n ★</div></div>
+        <div class="badge"><div class="num">5.0</div><div class="label"><span class="badge-stars">★★★★★</span><span class="badge-sub">M&aacute;xima valoraci&oacute;n</span></div></div>
       </div>
     </div>
   </section>
 
   <!-- ─── ABOUT ─── -->
   <section class="about" id="sobre-mi">
-    <div class="about-image fade-in">
-      <div class="placeholder-img">✦</div>
-      
+    <div class="about-deco" aria-hidden="true">
+      <span>&#10022;</span>
+      <span>&#10022;</span>
+      <span>&#10022;</span>
+      <span>&#10022;</span>
+      <span>&#10022;</span>
+      <span>&#10022;</span>
     </div>
-    <div class="about-text fade-in">
+    <div class="about-content fade-in">
+      <div class="about-badge">
+        <span class="badge-num">10+</span>
+        <span>A&ntilde;os de Experiencia</span>
+      </div>
       <h2>Detr&aacute;s de <span class="highlight">DecoEvents</span></h2>
       <p>Soy Raquel, madre de Lara y Aitor, y desde que tengo uso de raz&oacute;n me ha apasionado convertir espacios en lugares m&aacute;gicos. Mi pasi&oacute;n por la decoraci&oacute;n naci&oacute; cuando organic&eacute; la primera fiesta de mi hijo y vi c&oacute;mo los detalles pod&iacute;an transformar un momento especial en un recuerdo inolvidable.</p>
-      <p>Con m&aacute;s de 10 a&ntilde;os de experiencia en el sector, me he dedicado a dise&ntilde;ar escenarios personalizados para cada celebraci&oacute;n. Cada elemento es elegido con esmero para reflejar la personalidad del homenajeado.</p>
-      <p>Trabajo con materiales de la m&aacute;s alta calidad y las &uacute;ltimas tendencias para garantizar que tu fiesta sea tan &uacute;nica como t&uacute;.</p>
+      <div class="about-quote">"Cada elemento es elegido con esmero para reflejar la personalidad del homenajeado."</div>
+      <p>Con m&aacute;s de 10 a&ntilde;os de experiencia en el sector, me he dedicado a dise&ntilde;ar escenarios personalizados para cada celebraci&oacute;n. Trabajo con materiales de la m&aacute;s alta calidad y las &uacute;ltimas tendencias para garantizar que tu fiesta sea tan &uacute;nica como t&uacute;.</p>
       <div class="signature">— Raquel</div>
     </div>
   </section>
@@ -478,42 +526,42 @@
     <div class="services-grid">
       <div class="service-card fade-in">
         <div class="icon-wrap">
-          <svg class="ico" viewBox="0 0 48 48"><path d="M8 26c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke-linecap="round"/><path d="M4 26c0-11.046 8.954-20 20-20s20 8.954 20 20" stroke-linecap="round"/><path d="M24 24v8" stroke-linecap="round"/><path d="M16 32v6" stroke-linecap="round"/><path d="M32 32v6" stroke-linecap="round"/><path d="M10 38h28" stroke-linecap="round"/></svg>
+          <svg class="ico" viewBox="0 0 48 48"><path d="M8 28c0-8.837 7.163-16 16-16s16 7.163 16 16" fill="none" stroke-linecap="round"/><path d="M6 40V28c0-2 1-4 3-5" fill="none" stroke-linecap="round"/><path d="M42 40V28c0-2-1-4-3-5" fill="none" stroke-linecap="round"/><path d="M8 40h32" fill="none" stroke-linecap="round"/><path d="M20 40V30h8v10" fill="none" stroke-linecap="round"/></svg>
         </div>
         <h3>Arcos &amp; Guirnaldas</h3>
         <p>Arcos org&aacute;nicos, guirnaldas de papel y tela. Dise&ntilde;os personalizados en tonos pastel, tem&aacute;ticos o minimalistas.</p>
       </div>
       <div class="service-card fade-in">
         <div class="icon-wrap">
-          <svg class="ico" viewBox="0 0 48 48"><rect x="8" y="18" width="32" height="24" rx="4"/><path d="M16 18V6h16v12" stroke-linecap="round"/><path d="M12 12h24" stroke-linecap="round"/><path d="M20 26h8" stroke-linecap="round"/></svg>
+          <svg class="ico" viewBox="0 0 48 48"><path d="M16 28h16l4 12H12z" fill="none" stroke-linejoin="round"/><path d="M18 28c0-2 1-6 2-8h8c1 2 2 6 2 8" fill="none"/><path d="M20 20l-2-6h12l-2 6" fill="none"/><circle cx="24" cy="10" r="3" fill="none"/><path d="M24 10v2" fill="none" stroke-linecap="round"/></svg>
         </div>
         <h3>Mesas Dulces</h3>
         <p>Buffets de postres decorados con cake toppers, backdrop y vajilla coordinada. Una experiencia visual &uacute;nica.</p>
       </div>
       <div class="service-card fade-in">
         <div class="icon-wrap">
-          <svg class="ico" viewBox="0 0 48 48"><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="6"/><path d="M24 6v4" stroke-linecap="round"/><path d="M24 38v4" stroke-linecap="round"/><path d="M38 24h-4" stroke-linecap="round"/><path d="M14 24h-4" stroke-linecap="round"/></svg>
+          <svg class="ico" viewBox="0 0 48 48"><path d="M18 40V24c0-3.3 2.7-6 6-6s6 2.7 6 6v16" fill="none" stroke-linecap="round"/><path d="M14 40h20" fill="none" stroke-linecap="round"/><path d="M24 18V8" fill="none" stroke-linecap="round"/><circle cx="24" cy="6" r="2" fill="none"/><path d="M16 14c0-4.4 3.6-8 8-8s8 3.6 8 8" fill="none" stroke-linecap="round"/></svg>
         </div>
         <h3>Centros de Mesa</h3>
         <p>Arreglos florales, velas y composiciones &uacute;nicas que roban miradas. Artesan&iacute;a pura para cada invitado.</p>
       </div>
       <div class="service-card fade-in">
         <div class="icon-wrap">
-          <svg class="ico" viewBox="0 0 48 48"><rect x="6" y="12" width="36" height="26" rx="3"/><circle cx="20" cy="24" r="6"/><path d="M26 22l8-5v14l-8-5z"/><path d="M6 16h36"/></svg>
+          <svg class="ico" viewBox="0 0 48 48"><rect x="8" y="14" width="32" height="22" rx="3" fill="none"/><circle cx="24" cy="25" r="6" fill="none"/><path d="M30 22l8-5v14l-8-5z" fill="none" stroke-linejoin="round"/><path d="M10 18h28" fill="none"/><circle cx="36" cy="17" r="1.5" fill="#c07a8a"/></svg>
         </div>
         <h3>Rinc&oacute;n de Fotos</h3>
         <p>Photobooth con fondos instagrameables e iluminaci&oacute;n cuidadosamente dise&ntilde;ada. El alma de la fiesta.</p>
       </div>
       <div class="service-card fade-in">
         <div class="icon-wrap">
-          <svg class="ico" viewBox="0 0 48 48"><path d="M12 34c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke-linecap="round"/><circle cx="24" cy="14" r="7"/><path d="M8 42c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke-linecap="round"/></svg>
+          <svg class="ico" viewBox="0 0 48 48"><circle cx="24" cy="24" r="14" fill="none"/><path d="M24 12v2" fill="none" stroke-linecap="round"/><path d="M24 34v2" fill="none" stroke-linecap="round"/><path d="M12 24h2" fill="none" stroke-linecap="round"/><path d="M34 24h2" fill="none" stroke-linecap="round"/><path d="M16.5 16.5l1.4 1.4" fill="none" stroke-linecap="round"/><path d="M30.1 30.1l1.4 1.4" fill="none" stroke-linecap="round"/><path d="M30.1 16.5l-1.4 1.4" fill="none" stroke-linecap="round"/><path d="M16.5 30.1l-1.4 1.4" fill="none" stroke-linecap="round"/><path d="M20 24h8" fill="none" stroke-linecap="round"/><path d="M24 20v8" fill="none" stroke-linecap="round"/></svg>
         </div>
         <h3>Eventos Infantiles</h3>
         <p>Fiestas tem&aacute;ticas con decoraci&oacute;n 360&deg; para los m&aacute;s peque&ntilde;os. Magia y diversi&oacute;n garantizadas.</p>
       </div>
       <div class="service-card fade-in">
         <div class="icon-wrap">
-          <svg class="ico" viewBox="0 0 48 48"><polygon points="24,6 29,18 42,20 32,28 34,42 24,34 14,42 16,28 6,20 19,18"/></svg>
+          <svg class="ico" viewBox="0 0 48 48"><polygon points="24,4 30,18 45,20 34,30 37,46 24,37 11,46 14,30 3,20 18,18" fill="none" stroke-linejoin="round"/></svg>
         </div>
         <h3>Eventos Elegantes</h3>
         <p>Celebraciones sofisticadas para adultos: 15, 18, 50 y m&aacute;s. Estilo moderno con toques de lujo y distinci&oacute;n.</p>
@@ -526,10 +574,10 @@
     <h2 class="section-title">Nuestra <span class="highlight">Galer&iacute;a</span></h2>
     <p class="section-subtitle">Cada imagen cuenta una historia. Mira lo que hemos creado para nuestras clientas.</p>
 <div class="gallery-grid">
-      <div class="gallery-item fade-in" data-title="Arco de Globos"><img src="img/arcoDeGlovos.jpg" alt="Arco de Globos"><div class="overlay"><span>Arco de Globos</span></div></div>
-      <div class="gallery-item fade-in" data-title="Mesa Dulce"><img src="img/mesaConComidaDulce.jpg" alt="Mesa Dulce"><div class="overlay"><span>Mesa Dulce</span></div></div>
-      <div class="gallery-item fade-in" data-title="Decoración Temática"><img src="img/decoracionTematizadaPesonajesFavoritos.jpg" alt="Decoración Temática"><div class="overlay"><span>Decoraci&oacute;n Tem&aacute;tica</span></div></div>
-      <div class="gallery-item fade-in" data-title="Centro de Mesa Floral"><img src="img/centroDeMesaConFlores.jpg" alt="Centro de Mesa Floral"><div class="overlay"><span>Centro de Mesa Floral</span></div></div>
+      <div class="gallery-item fade-in" data-title="Arco de Globos"><img src="img/arcoDeGlovos.jpg" alt="Arco de Globos"><div class="overlay"><div class="zoom-icon">⊕</div><span>Arco de Globos</span></div></div>
+      <div class="gallery-item fade-in" data-title="Mesa Dulce"><img src="img/mesaConComidaDulce.jpg" alt="Mesa Dulce"><div class="overlay"><div class="zoom-icon">⊕</div><span>Mesa Dulce</span></div></div>
+      <div class="gallery-item fade-in" data-title="Decoración Temática"><img src="img/decoracionTematizadaPesonajesFavoritos.jpg" alt="Decoración Temática"><div class="overlay"><div class="zoom-icon">⊕</div><span>Decoraci&oacute;n Tem&aacute;tica</span></div></div>
+      <div class="gallery-item fade-in" data-title="Centro de Mesa Floral"><img src="img/centroDeMesaConFlores.jpg" alt="Centro de Mesa Floral"><div class="overlay"><div class="zoom-icon">⊕</div><span>Centro de Mesa Floral</span></div></div>
     </div>
   </section>
 
