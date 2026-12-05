@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Calculadora Ganador-Empate (1X / X2)</title>
+  <title>Calculadora Apuestas (1X / HA 0)</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -71,6 +71,34 @@
     .btn-clear:active {
       background: var(--border);
       color: var(--text);
+    }
+
+    /* Selector de modo */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 10px 8px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .mode-btn.active {
+      background: var(--blue);
+      color: #0f172a;
     }
 
     .card {
@@ -170,7 +198,6 @@
       flex-direction: column;
       gap: 4px;
       cursor: pointer;
-      position: relative;
       transition: transform 0.08s, border-color 0.15s;
     }
 
@@ -261,6 +288,10 @@
       font-size: 0.95rem;
     }
 
+    .hidden {
+      display: none !important;
+    }
+
     .alert-text {
       display: none;
       font-size: 0.8rem;
@@ -277,9 +308,18 @@
 <body>
   <main class="app">
     <header>
-      <h1>Ganador + Empate</h1>
+      <h1>Calculadora de Apuestas</h1>
       <button type="button" class="btn-clear" id="btnClear">Limpiar</button>
     </header>
+
+    <nav class="mode-switch" role="tablist">
+      <button type="button" class="mode-btn active" id="tabDC" data-mode="dc" role="tab" aria-selected="true">
+        Win + Empate (1X)
+      </button>
+      <button type="button" class="mode-btn" id="tabDNB" data-mode="dnb" role="tab" aria-selected="false">
+        Sin Empate (HA 0)
+      </button>
+    </nav>
 
     <section class="card">
       <div class="field">
@@ -321,22 +361,25 @@
 
       <div class="summary-box neutral" id="summaryBox">
         <div class="summary-main">
-          <span class="label">Cuota resultante</span>
+          <span class="label" id="lblOdds">Cuota resultante</span>
           <span class="odds-value" id="outOdds">--</span>
         </div>
         <div class="summary-meta">
-          <span>Retorno: <strong id="outReturn">--</strong></span>
+          <span><span id="lblReturn">Retorno</span>: <strong id="outReturn">--</strong></span>
           <span>Beneficio: <strong id="outProfit">--</strong></span>
+          <span id="rowDrawReturn" class="hidden">Si empata: <strong id="outDrawReturn">--</strong></span>
         </div>
       </div>
 
       <div class="alert-text" id="alertLoss">
-        Cuota resultante inferior a 1.00 (pérdida garantizada).
+        Cuota resultante inferior o igual a 1.00 (no genera beneficio).
       </div>
     </section>
   </main>
 
   <script>
+    let currentMode = 'dc'; // 'dc' = Win + Empate | 'dnb' = Sin Empate (HA 0)
+
     const elStake = document.getElementById('stake');
     const elWin = document.getElementById('oddsWin');
     const elDraw = document.getElementById('oddsDraw');
@@ -346,6 +389,11 @@
     const outOdds = document.getElementById('outOdds');
     const outReturn = document.getElementById('outReturn');
     const outProfit = document.getElementById('outProfit');
+    const outDrawReturn = document.getElementById('outDrawReturn');
+
+    const lblOdds = document.getElementById('lblOdds');
+    const lblReturn = document.getElementById('lblReturn');
+    const rowDrawReturn = document.getElementById('rowDrawReturn');
 
     const boxWin = document.getElementById('boxWin');
     const boxDraw = document.getElementById('boxDraw');
@@ -353,6 +401,8 @@
     const hintDraw = document.getElementById('hintDraw');
     const summaryBox = document.getElementById('summaryBox');
     const alertLoss = document.getElementById('alertLoss');
+
+    const modeButtons = document.querySelectorAll('.mode-btn');
 
     function parseNum(value) {
       if (!value) return NaN;
@@ -369,10 +419,33 @@
       outOdds.textContent = '--';
       outReturn.textContent = '--';
       outProfit.textContent = '--';
+      outDrawReturn.textContent = '--';
       boxWin.dataset.copy = '';
       boxDraw.dataset.copy = '';
       summaryBox.className = 'summary-box neutral';
       alertLoss.classList.remove('show');
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+
+      modeButtons.forEach(btn => {
+        const isActive = btn.dataset.mode === mode;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+      });
+
+      if (mode === 'dc') {
+        lblOdds.textContent = 'Cuota 1X / X2';
+        lblReturn.textContent = 'Retorno';
+        rowDrawReturn.classList.add('hidden');
+      } else {
+        lblOdds.textContent = 'Cuota HA 0';
+        lblReturn.textContent = 'Si gana';
+        rowDrawReturn.classList.remove('hidden');
+      }
+
+      calculate();
     }
 
     function calculate() {
@@ -385,20 +458,31 @@
         return;
       }
 
-      const sumOdds = oWin + oDraw;
-      const resultingOdds = (oWin * oDraw) / sumOdds;
+      let stakeWin, stakeDraw, resultingOdds, winReturn, profit, drawReturn;
 
-      // Redondeo a 2 decimales asegurando que la suma sea exacta al stake total
-      const stakeWin = Math.round((stake * (oDraw / sumOdds)) * 100) / 100;
-      const stakeDraw = Math.round((stake - stakeWin) * 100) / 100;
-
-      const expectedReturn = stake * resultingOdds;
-      const profit = expectedReturn - stake;
+      if (currentMode === 'dc') {
+        // Win + Empate (Doble Oportunidad)
+        const sumOdds = oWin + oDraw;
+        resultingOdds = (oWin * oDraw) / sumOdds;
+        stakeWin = Math.round((stake * (oDraw / sumOdds)) * 100) / 100;
+        stakeDraw = Math.round((stake - stakeWin) * 100) / 100;
+        winReturn = stake * resultingOdds;
+        profit = winReturn - stake;
+      } else {
+        // Sin Empate (Hándicap Asiático 0 / DNB)
+        stakeDraw = Math.round((stake / oDraw) * 100) / 100;
+        stakeWin = Math.round((stake - stakeDraw) * 100) / 100;
+        resultingOdds = oWin * (1 - 1 / oDraw);
+        winReturn = stakeWin * oWin;
+        profit = winReturn - stake;
+        drawReturn = stakeDraw * oDraw;
+        outDrawReturn.textContent = formatMoney(drawReturn);
+      }
 
       outWin.textContent = formatMoney(stakeWin);
       outDraw.textContent = formatMoney(stakeDraw);
       outOdds.textContent = resultingOdds.toFixed(3);
-      outReturn.textContent = formatMoney(expectedReturn);
+      outReturn.textContent = formatMoney(winReturn);
       outProfit.textContent = (profit >= 0 ? '+' : '') + formatMoney(profit);
 
       boxWin.dataset.copy = stakeWin.toFixed(2);
@@ -443,13 +527,15 @@
       document.body.removeChild(temp);
     }
 
-    // Cálculo instantáneo al escribir y selección automática al tocar el campo
+    modeButtons.forEach(btn => {
+      btn.addEventListener('click', () => setMode(btn.dataset.mode));
+    });
+
     [elStake, elWin, elDraw].forEach(input => {
       input.addEventListener('input', calculate);
       input.addEventListener('focus', () => input.select());
     });
 
-    // Atajos de cantidad
     document.querySelectorAll('.chip').forEach(btn => {
       btn.addEventListener('click', () => {
         elStake.value = btn.dataset.val;
@@ -458,11 +544,9 @@
       });
     });
 
-    // Copiar con un toque
     boxWin.addEventListener('click', () => copyValue(boxWin, hintWin));
     boxDraw.addEventListener('click', () => copyValue(boxDraw, hintDraw));
 
-    // Limpiar todo
     document.getElementById('btnClear').addEventListener('click', () => {
       elStake.value = '';
       elWin.value = '';
